@@ -9,7 +9,7 @@ A searchable library of **14,641 original 2D game assets** in **23 consistent st
 [![assets](https://img.shields.io/badge/assets-14%2C641-brightgreen)](#style-gallery)
 [![styles](https://img.shields.io/badge/styles-23-blue)](#style-gallery)
 [![categories](https://img.shields.io/badge/categories-18-blueviolet)](#whats-inside)
-[![license](https://img.shields.io/badge/license-original-informational)](#license-and-originality)
+[![license](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
 Every image is original, generated for Kyle Durepos, and tagged for search. No real people, no logos, and no trademarked or copyrighted characters.
 
@@ -299,6 +299,8 @@ The database also stores prompt, negative, style prefix, thumbnail path, phash, 
 - [ ] Release-hosted asset packs *(planned)*
 
 ## License and originality
+
+assetrizz, including its assets, database and code, is released under the [MIT License](LICENSE). Copyright (c) 2026 Kyle Durepos.
 
 Every asset in this library is an original generated work made for Kyle Durepos. The license field on each database row and manifest line is:
 
