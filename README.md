@@ -15,6 +15,7 @@ A searchable library of **14,641 original 2D game assets** in **23 consistent st
 Every image is original, generated for Kyle Durepos, and tagged for search. No real people, no logos, and no trademarked or copyrighted characters.
 
 - [Riggable Character System & Interactive Gallery](#riggable-character-system--interactive-gallery-)
+- [Download Full-Resolution PNG Packs](#download-full-resolution-png-packs)
 - [Why it's awesome](#why-its-awesome)
 - [What's inside](#whats-inside)
 - [Style gallery](#style-gallery)
@@ -111,6 +112,46 @@ Every character pack contains a `rig.json` on an `887×1774` pixel canvas with:
 - `head_deltas`: 12 compact delta patches (`blink`, `talk_a`, `talk_e`, `talk_ee`, `talk_l`, `talk_o`, `talk_u`, `talk_f`, `talk_s`, `talk_ch`, `talk_m`, `talk_blink`) composited over the neutral head silhouette
 - `VALIDATION.json`: automated QA gate verifying zero arm-length IK error, zero edge clipping, zero detached alpha islands, and zero typing-hand out-of-bounds frames (all **1,932** characters in `gallery/` pass with `"ok": true`).
 
+
+### Download Full-Resolution PNG Packs
+
+The repository already ships **native-resolution `887x1774` WebP parts** for the gallery under `gallery/assets/` (~673 MB), which is all the web studio and most rendering needs.
+
+The **full-resolution PNG packs (~5.1 GB)**, including the original sheets, part plates, `rig.json`, and `VALIDATION.json` for every character, accessory, and clothing pack, are hosted on the [**v1.0.0-png-packs** GitHub Release](https://github.com/mojomast/assetrizz/releases/tag/v1.0.0-png-packs). They are too large for normal git history (GitHub caps a single push at 2 GB), so they live on the release as five `.tar.gz` archives, each well under GitHub's 2 GiB per-file limit, plus a `SHA256SUMS.txt`.
+
+| Archive | Size | Contents |
+|---|---:|---|
+| `riggable-puppet-accessories-and-clothing.tar.gz` | 484 MB | `assets/riggable_puppet/accessories/` and `clothing/` (939 files) |
+| `riggable-puppet-nonhumans.tar.gz` | 844 MB | 365 non-human character packs: robots, monsters, aliens, fantasy & beastfolk (12,410 files) |
+| `riggable-puppet-humans-part1.tar.gz` | 1.29 GB | 581 human packs, `_smoke_kitbash_12` through `rigchar_0583_...` (19,705 files) |
+| `riggable-puppet-humans-part2.tar.gz` | 1.29 GB | 578 human packs, `rigchar_0584_...` through `rigchar_1324_...` (19,359 files) |
+| `riggable-puppet-humans-part3.tar.gz` | 1.29 GB | 569 human packs, `rigchar_1325_...` through `rigchar_2382_...` (19,199 files) |
+
+Together they restore all **71,612 files** (2,093 character directories) under `assets/riggable_puppet/`.
+
+**One-line install** (Python 3.8+ standard library only; works on Windows, macOS, and Linux). Run from the repo root; the script downloads each archive, verifies its SHA-256 checksum, and extracts it into `assets/riggable_puppet/`:
+
+```bash
+python3 scripts/download_packs.py
+# or, on macOS/Linux/Git Bash:
+./scripts/download_packs.sh
+```
+
+Useful options:
+
+```bash
+python3 scripts/download_packs.py --list              # show the archives, sizes, and checksums
+python3 scripts/download_packs.py --only nonhumans    # just the non-human characters
+python3 scripts/download_packs.py --only accessories  # just accessories + clothing
+python3 scripts/download_packs.py --only humans       # all three human parts
+python3 scripts/download_packs.py --only humans-part2 # one human part
+python3 scripts/download_packs.py --keep-archives     # keep the .tar.gz files in .assetrizz_pack_downloads/
+python3 scripts/download_packs.py --dest /path/to/assetrizz
+```
+
+`--only PATTERN` matches archive filenames (case-insensitive) and can be repeated. Allow about 5.2 GB of free disk space for the full set (a little more with `--keep-archives`). `assets/riggable_puppet/` is git-ignored, so downloaded packs never show up as changes.
+
+Manual download, if you prefer: grab the archives from the [release page](https://github.com/mojomast/assetrizz/releases/tag/v1.0.0-png-packs), check them with `sha256sum -c SHA256SUMS.txt` (Linux) or `shasum -a 256 -c SHA256SUMS.txt` (macOS), then extract each one from the repository root, e.g. `tar -xzf riggable-puppet-nonhumans.tar.gz`.
 
 ## Why it's awesome
 
