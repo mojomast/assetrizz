@@ -119,6 +119,10 @@ def process_batch(
     shard_id: int,
     packs: dict,
 ) -> dict:
+    if batch["kind"] in ("rig_body", "rig_expr", "rig_accessory", "rig_clothing"):
+        from rig_ingest import ingest_rig_batch
+        return ingest_rig_batch(conn, dict(batch), [dict(s) for s in specs], raw_path, shard_id=shard_id)
+
     im = load_rgba(raw_path)
     pack = packs[batch["style_pack"]]
     chroma = hex_to_rgb(pack.get("chroma", "#FF00FF"))

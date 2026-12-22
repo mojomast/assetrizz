@@ -32,3 +32,7 @@ __pycache__/
 
 # Local plugin data used to bake docs/example-scene.png
 .example-scene-data/
+
+# Uncompressed raw rig generation assets (5+ GB PNGs; web-optimized WebPs live in gallery/)
+/raw_rig/
+/assets/riggable_puppet/

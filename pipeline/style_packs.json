@@ -2332,5 +2332,52 @@
     },
     "style_prefix": "strict 1-bit monochrome pixel art game asset, only two colors, chunky clustered square pixels, no anti-aliasing, no blur, no greys, no gradients, no midtones, dither only as a simple 2-pixel checker if needed, limited 2-color palette #0D0D0D #F5F0E6, lighting from the top left suggested only by those two colors, centered subject, flat solid magenta background #FF00FF used only as a backdrop key and not as a sprite color, no drop shadow, no floor, no ground plane, no text, original design not from any existing game or handheld library",
     "negative": "no text, no letters, no numbers, no labels, no watermark, no signature, no logo, no checkerboard, no photorealistic person, no real celebrity, no copyrighted or trademarked character, no existing video-game character, no brand, original design only"
+  },
+  "riggable_puppet": {
+    "title": "Riggable HD puppet",
+    "description": "Semi-realistic illustrated cutout character packs with fine dark ink outlines, subtle cross-hatching, muted natural colors, realistic ~6.5-head adult proportions, and socket-aligned mix-and-match modular parts on #FF00FF.",
+    "pixel": false,
+    "perspective": "straight-on front-facing full-body A-pose with arms 20-30 degrees clear of torso and legs slightly parted",
+    "outline": "fine dark ink linework with subtle pen hatching and soft painterly shading",
+    "light": "soft diffused front-top studio lighting, muted natural color palette",
+    "chroma": "#FF00FF",
+    "palette": [
+      "#1C191A",
+      "#3A3230",
+      "#6B5B53",
+      "#A48D7A",
+      "#D9B89B",
+      "#EFE6D8",
+      "#2F4858",
+      "#4A6B7C",
+      "#7A938E",
+      "#5C6B47",
+      "#9C7A3C",
+      "#B85D43",
+      "#7D3C4A",
+      "#4F3F57",
+      "#8B7D6B",
+      "#C4B49A"
+    ],
+    "sizes": {
+      "characters": [
+        887,
+        1774
+      ],
+      "expressions": [
+        1024,
+        1024
+      ],
+      "accessories": [
+        512,
+        512
+      ],
+      "clothing": [
+        887,
+        1774
+      ]
+    },
+    "style_prefix": "semi-realistic editorial digital painting character illustration, fine dark ink outlines, subtle pen cross-hatching, muted natural colors, realistic adult ~6.5-head proportions, clean cutout puppet style, centered full-body straight-on front view standing in a relaxed symmetrical A-pose with arms angled 20 to 30 degrees away from the torso and legs slightly parted showing clear armpit and thigh gaps, feet flat, solid flat bright magenta background #FF00FF, no floor, no ground shadow, no props unless specified, no text",
+    "negative": "no text, no letters, no labels, no watermark, no signature, no checkerboard, no background scenery, no floor, no cast shadow, no side profile, no three-quarter turn, no crossed arms, no hands in pockets, no overlapping limbs, no anime chibi proportions, no 3D render, no photorealistic photograph, no real celebrity, original design only"
   }
 }

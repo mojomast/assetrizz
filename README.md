@@ -6,6 +6,7 @@
 
 A searchable library of **14,641 original 2D game assets** in **23 consistent style packs** and **18 categories**, plus the pipeline that built it.
 
+[![Live Character Gallery](https://img.shields.io/badge/Live%20Gallery-1%2C932%20Riggable%20Characters-f5b301)](https://mojomast.github.io/assetrizz/)
 [![assets](https://img.shields.io/badge/assets-14%2C641-brightgreen)](#style-gallery)
 [![styles](https://img.shields.io/badge/styles-23-blue)](#style-gallery)
 [![categories](https://img.shields.io/badge/categories-18-blueviolet)](#whats-inside)
@@ -13,6 +14,7 @@ A searchable library of **14,641 original 2D game assets** in **23 consistent st
 
 Every image is original, generated for Kyle Durepos, and tagged for search. No real people, no logos, and no trademarked or copyrighted characters.
 
+- [Riggable Character System & Interactive Gallery](#riggable-character-system--interactive-gallery-)
 - [Why it's awesome](#why-its-awesome)
 - [What's inside](#whats-inside)
 - [Style gallery](#style-gallery)
@@ -23,6 +25,92 @@ Every image is original, generated for Kyle Durepos, and tagged for search. No r
 - [Asset metadata](#asset-metadata)
 - [Roadmap](#roadmap)
 - [License and originality](#license-and-originality)
+
+## Riggable Character System & Interactive Gallery 🦆
+
+**[👉 Launch the Live Interactive Character Studio on GitHub Pages](https://mojomast.github.io/assetrizz/)**
+
+Browse, search, animate, and dynamically kitbash **1,932 QA-passing riggable 2D characters** right in your browser — with **18 granular body-part slots** you can individually lock, swap, or randomize, **580 socket-aligned accessories**, **359 clothing packs**, **13 lip-sync delta visemes**, and **5 deterministic animations** (`idle`, `walk`, `wave`, `speaking`, `typing`).
+
+<p align="center">
+  <img src="docs/cast_and_wardrobe_examples.jpg" alt="AssetRizz riggable cast, body types, accessories, and wardrobe examples" width="100%">
+</p>
+<p align="center">
+  <img src="docs/nonhuman_examples.jpg" alt="AssetRizz robots, monsters, aliens, fantasy, and beastfolk riggable characters" width="100%">
+</p>
+
+### Cast & Wardrobe Breakdown
+
+| Asset Set | Count | Highlights |
+|---|---:|---|
+| **QA-Passing Characters** | **1,932** | 1,566 humans + 96 robots + 84 monsters + 92 aliens + 93 fantasy & beastfolk across **8 body types** (`average`, `athletic`, `broad`, `petite`, `plus-size`, `slim`, `stocky`, `tall`) |
+| **Granular Rig Slots** | **18** | `head` (+ 13 viseme deltas), `body`, left/right `shoulder_cap`, `sleeve`, `upper_arm`, `forearm`, `hand`, `thigh`, `shin`, `foot` |
+| **Accessories** | **580** | Socket-aligned across `head_top` (140), `eyes` (96), `back` (96), `right_hand_prop` (88), `neck_acc` (84), `left_hand_prop` (76) |
+| **Clothing Packs** | **359** | `top` (166), `outfit` (68), `bottom` (65), `shoes` (60) aligned to the `887×1774` puppet canvas |
+| **Animations** | **5** | `idle`, `walk`, `wave`, `speaking` (auto lip-sync visemes), `typing` (desk + keyboard + tinted hands) |
+
+### Interactive Web Studio Features (`gallery/`)
+
+- **Instant Keyword Search & Filters:** Search across IDs, themes, professions, species, and tags (`robot`, `lich`, `tall`, `alien`, `mothman`, `raccoonfolk`, `workwear`, etc.), filter by category pill or body type.
+- **Granular Part Locking & Randomization:** Lock or roll any of the 18 body parts individually, toggle **L/R Symmetry**, or use quick group locks (`Arms`, `Legs`, `Head+Torso`) while randomizing unlocked parts.
+- **Live 60fps HTML5 Canvas Puppet Renderer:** Exact JavaScript port of `assets/_rig_shared/rig.py` (two-bone IK, Bezier sleeve deformation, delta viseme compositing, socket snapping) with speed control, expression override, background switcher, transparent PNG export, shareable URL hash, and one-click `kitbash.py` CLI copy.
+
+### Using the Riggable Characters Locally (Python Runtime)
+
+The self-contained rig runtime lives in `assets/_rig_shared/` (dependencies: `Pillow` and `numpy`).
+
+#### 1. Render a single frame or full animation pack (`render_pack.py`)
+
+```bash
+# Render all 5 animations (idle, walk, wave, speaking, typing) for a character pack
+python3 assets/_rig_shared/render_pack.py \
+  --rig gallery/assets/characters/rigchar_2001_tall_robot_service_butler \
+  --out ./renders/butler
+```
+
+#### 2. Mix & match body parts by socket (`kitbash.py`)
+
+`kitbash.py` snap-aligns heads, arms, legs, and shoes at their explicit `rig.json` socket coordinates (`neck_socket`, `left/right_shoulder_socket`, `left/right_hip_socket`, `left/right_ankle_socket`), automatically tints hands to match skin tone, and validates the composed rig:
+
+```bash
+python3 assets/_rig_shared/kitbash.py \
+  --torso assets/riggable_puppet/characters/rigchar_001_average_workwear \
+  --head  assets/riggable_puppet/characters/rigchar_2101_plussize_monster_mothman \
+  --arms  assets/riggable_puppet/characters/rigchar_2001_tall_robot_service_butler \
+  --legs  assets/riggable_puppet/characters/rigchar_002_athletic_tailored \
+  --shoes assets/riggable_puppet/characters/rigchar_2305_tall_beastfolk_raccoonfolk \
+  --out   ./custom_rig
+```
+
+#### 3. Render programmatically with `rig.py` (including accessories)
+
+```python
+import sys
+sys.path.insert(0, "assets/_rig_shared")
+from rig import Rig
+
+rig = Rig("gallery/assets/characters/rigchar_2001_tall_robot_service_butler")
+frame, meta = rig.render(
+    "wave",
+    t=0.45,
+    size=(720, 1080),
+    extra_accessories=[
+        {"path": "gallery/assets/accessories/aviator_sunglasses_eyes.webp", "socket": "eyes", "scale": 0.72, "offset": [0, 0]},
+        {"path": "gallery/assets/accessories/backwards_cap_head_top.webp", "socket": "head_top", "scale": 0.95, "offset": [0, -10]},
+    ],
+)
+frame.save("butler_wave.png")
+```
+
+#### 4. `rig.json` & `VALIDATION.json` Schema
+
+Every character pack contains a `rig.json` on an `887×1774` pixel canvas with:
+- `parts`: relative image paths, bounding boxes `[x0, y0, x1, y1]`, and `[px, py]` rotation pivots for all 16 part plates
+- `joints`: rest-pose skeleton coordinates (`left/right_shoulder`, `elbow`, `wrist`, `hip`, `knee`, `ankle`, `mouth`)
+- `sockets`: snap points for kitbashing & accessories (`neck_socket`, `head_top`, `eyes`, `neck_acc`, `back`, `left/right_hand_prop`, etc.)
+- `head_deltas`: 12 compact delta patches (`blink`, `talk_a`, `talk_e`, `talk_ee`, `talk_l`, `talk_o`, `talk_u`, `talk_f`, `talk_s`, `talk_ch`, `talk_m`, `talk_blink`) composited over the neutral head silhouette
+- `VALIDATION.json`: automated QA gate verifying zero arm-length IK error, zero edge clipping, zero detached alpha islands, and zero typing-hand out-of-bounds frames (all **1,932** characters in `gallery/` pass with `"ok": true`).
+
 
 ## Why it's awesome
 

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AssetRizz Riggable Character Studio 🦆</title>
+  <meta name="description" content="Interactive gallery and granular dynamic rig builder for 1,932 QA-passing riggable characters, 580 accessories, 359 clothing packs, and 5 animations." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <button id="btn-mobile-gallery" class="icon-btn mobile-only" title="Browse Characters" aria-label="Browse Characters">☰</button>
+      <div class="brand-title">
+        <span class="duck">🦆</span>
+        <div>
+          <h1>AssetRizz Riggable Character Studio</h1>
+          <div id="stats-bar" class="stats-bar">Loading catalog…</div>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-mobile-inspector" class="icon-btn mobile-only" title="Rig Inspector" aria-label="Rig Inspector">🎛️</button>
+      <a class="repo-link" href="https://github.com/mojomast/assetrizz" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>mojomast/assetrizz</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT: Browse & Keyword Search -->
+    <aside id="gallery-panel" class="panel gallery-panel">
+      <div class="panel-header">
+        <h2>Character Gallery</h2>
+        <span id="gallery-count" class="badge">0</span>
+      </div>
+      <div class="search-controls">
+        <div class="search-box">
+          <input id="char-search" type="search" placeholder="Search: robot, lich, tall, alien, skate…" autocomplete="off" />
+        </div>
+        <div id="category-pills" class="pill-row">
+          <button class="pill active" data-group="all">All</button>
+          <button class="pill" data-group="human">Humans</button>
+          <button class="pill" data-group="robot">Robots</button>
+          <button class="pill" data-group="monster">Monsters</button>
+          <button class="pill" data-group="alien">Aliens</button>
+          <button class="pill" data-group="fantasy">Fantasy &amp; Beastfolk</button>
+        </div>
+        <div class="filter-row">
+          <select id="body-type-filter" aria-label="Filter by body type">
+            <option value="all">All Body Types</option>
+            <option value="average">Average</option>
+            <option value="athletic">Athletic</option>
+            <option value="broad">Broad</option>
+            <option value="petite">Petite</option>
+            <option value="plus-size">Plus-Size</option>
+            <option value="slim">Slim</option>
+            <option value="stocky">Stocky</option>
+            <option value="tall">Tall</option>
+          </select>
+          <span class="hint-text" title="Locked parts in the inspector stay fixed when you click a character">Click loads unlocked parts</span>
+        </div>
+      </div>
+      <div id="char-grid" class="char-grid" role="list"></div>
+      <div id="gallery-footer" class="gallery-footer">
+        <button id="btn-load-more" class="btn btn-secondary btn-full">Load more</button>
+      </div>
+    </aside>
+
+    <!-- CENTER: Live Animated Puppet Stage -->
+    <section class="stage-section">
+      <div class="action-bar">
+        <div class="action-group">
+          <button id="btn-random-parts" class="btn btn-primary" title="Randomize every unlocked body part independently">🎲 Randomize Parts</button>
+          <button id="btn-random-char" class="btn btn-secondary" title="Pick one random character for all unlocked slots">🎲 Random Character</button>
+          <button id="btn-random-acc" class="btn btn-secondary" title="Randomize unlocked accessory slots">🎲 Random Acc</button>
+        </div>
+        <div class="action-group">
+          <button id="btn-unlock-all" class="btn btn-ghost" title="Unlock all body parts">🔓 Unlock All</button>
+          <button id="btn-lock-all" class="btn btn-ghost" title="Lock all body parts">🔒 Lock All</button>
+        </div>
+        <div class="action-group">
+          <button id="btn-export-png" class="btn btn-secondary" title="Download transparent PNG of current frame">📸 Export PNG</button>
+          <button id="btn-copy-cli" class="btn btn-secondary" title="Copy kitbash.py CLI command">📋 Copy CLI</button>
+          <button id="btn-share" class="btn btn-secondary" title="Copy shareable URL for this character">🔗 Share</button>
+        </div>
+      </div>
+
+      <div id="stage-wrap" class="stage-wrap bg-grid">
+        <canvas id="puppet-canvas" width="720" height="1080"></canvas>
+        <div id="stage-loading" class="stage-loading hidden">Loading rig parts…</div>
+        <div id="active-character-chip" class="active-chip"></div>
+      </div>
+
+      <div class="playback-bar">
+        <div class="control-block">
+          <label>Animation</label>
+          <div id="anim-pills" class="pill-row compact">
+            <button class="pill active" data-anim="idle">Idle</button>
+            <button class="pill" data-anim="walk">Walk</button>
+            <button class="pill" data-anim="wave">Wave</button>
+            <button class="pill" data-anim="speaking">Speaking</button>
+            <button class="pill" data-anim="typing">Typing</button>
+            <button class="pill" data-anim="apose">A-Pose</button>
+          </div>
+        </div>
+        <div class="control-block row">
+          <button id="btn-play-pause" class="btn btn-secondary btn-sm">⏸ Pause</button>
+          <label class="slider-label">
+            Speed <span id="speed-val">1.0×</span>
+            <input id="speed-slider" type="range" min="0.25" max="2.5" step="0.05" value="1" />
+          </label>
+        </div>
+        <div class="control-block">
+          <label>Expression</label>
+          <div id="expr-pills" class="pill-row compact">
+            <button class="pill active" data-expr="auto">Auto</button>
+            <button class="pill" data-expr="neutral">Neutral</button>
+            <button class="pill" data-expr="blink">Blink</button>
+            <button class="pill" data-expr="talk_a">AH</button>
+            <button class="pill" data-expr="talk_o">OO</button>
+            <button class="pill" data-expr="talk_ee">EE</button>
+          </div>
+        </div>
+        <div class="control-block">
+          <label>Background</label>
+          <select id="bg-select" aria-label="Stage background">
+            <option value="bg-grid">Dark Grid</option>
+            <option value="bg-light">Light Studio</option>
+            <option value="bg-checker">Transparent</option>
+            <option value="bg-chroma">Chroma Green</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Granular Inspector (Body Parts / Accessories / Clothing) -->
+    <aside id="inspector-panel" class="panel inspector-panel">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="parts" role="tab">Body Parts</button>
+        <button class="tab" data-tab="accessories" role="tab">Accessories <span id="acc-count-badge" class="badge-sm">0</span></button>
+        <button class="tab" data-tab="clothing" role="tab">Clothing <span id="cl-count-badge" class="badge-sm">0</span></button>
+      </div>
+
+      <!-- TAB 1: BODY PARTS -->
+      <div id="tab-parts" class="tab-content active">
+        <div class="quick-locks">
+          <label class="toggle-chip" title="When ON, changing or locking Left arm/leg parts syncs the Right side too">
+            <input id="chk-symmetry" type="checkbox" checked />
+            <span>🔗 Sync L/R Symmetry</span>
+          </label>
+          <div class="quick-lock-btns">
+            <button id="btn-lock-arms" class="btn btn-xs btn-ghost">🔒 Arms</button>
+            <button id="btn-lock-legs" class="btn btn-xs btn-ghost">🔒 Legs</button>
+            <button id="btn-lock-upper" class="btn btn-xs btn-ghost">🔒 Head+Torso</button>
+          </div>
+        </div>
+        <div id="parts-list" class="slots-list"></div>
+      </div>
+
+      <!-- TAB 2: ACCESSORIES -->
+      <div id="tab-accessories" class="tab-content">
+        <div class="tab-toolbar">
+          <input id="acc-search" type="search" placeholder="Search 580 accessories…" autocomplete="off" />
+          <div class="toolbar-row">
+            <select id="acc-slot-filter" aria-label="Filter accessory slot">
+              <option value="all">All Slots</option>
+              <option value="head_top">Head / Hat</option>
+              <option value="eyes">Eyes</option>
+              <option value="neck_acc">Neck</option>
+              <option value="back">Back</option>
+              <option value="left_hand_prop">Left Hand</option>
+              <option value="right_hand_prop">Right Hand</option>
+            </select>
+            <button id="btn-rand-acc-tab" class="btn btn-xs btn-primary">🎲 Random</button>
+            <button id="btn-clear-acc" class="btn btn-xs btn-ghost">✕ Clear</button>
+          </div>
+        </div>
+        <div id="equipped-acc" class="equipped-section"></div>
+        <div id="acc-grid" class="item-grid"></div>
+      </div>
+
+      <!-- TAB 3: CLOTHING -->
+      <div id="tab-clothing" class="tab-content">
+        <div class="tab-toolbar">
+          <input id="cl-search" type="search" placeholder="Search 359 clothing packs…" autocomplete="off" />
+          <div class="toolbar-row">
+            <select id="cl-slot-filter" aria-label="Filter clothing slot">
+              <option value="all">All Slots</option>
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+              <option value="shoes">Shoes</option>
+              <option value="outfit">Full Outfit</option>
+            </select>
+            <button id="btn-rand-cl-tab" class="btn btn-xs btn-primary">🎲 Random</button>
+            <button id="btn-clear-cl" class="btn btn-xs btn-ghost">✕ Clear</button>
+          </div>
+        </div>
+        <div id="equipped-cl" class="equipped-section"></div>
+        <div id="cl-grid" class="item-grid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- PART PICKER MODAL -->
+  <div id="picker-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="picker-title">Pick Character for Slot</h3>
+        <button id="btn-close-picker" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-search">
+        <input id="picker-search" type="search" placeholder="Filter characters by keyword, species, body type…" autocomplete="off" />
+      </div>
+      <div id="picker-grid" class="picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
