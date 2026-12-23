@@ -95,7 +95,22 @@ Each pack locks a `style_prefix`, palette, light direction, and chroma key (`#FF
 
 icons (weapons, armor, potions, food, tools, valuables, misc) · tiles (floor/wall, tileable) · props · characters (2×2 turnarounds) · enemies · ui · vfx (4-frame sheets) · backgrounds (16:9 plates + parallax layers) · vehicles (mounts and craft) · buildings (exteriors) · furniture · foliage (plants and trees) · creatures (non-hostile animals) · portraits (original busts, no real people) · weapons (full-size sprites, not icons) · decals (blood-free stains and prints) · markers (map and world-map pins) · terrain (rocks, cliffs, bridges)
 
-Sheets (4×4 for small items, 2×2 for larger ones, turnarounds and VFX) are generated as one image and sliced. Tiles, backgrounds, buildings, trees and other large singles stay singles.
+## Tiered grid policy
+
+Generate related assets together so they share lighting and line weight, then slice on ingest. Choose the densest full sheet that still leaves usable native detail:
+
+| Grid | Assets / call | Call savings vs 1×1 | Typical trimmed size | Use for |
+|---|---:|---:|---|---|
+| `1×1` (16:9 or 1:1) | 1 | 0% | full plate | Full environments, vehicles, large close-up hero set-pieces that need more than 500px of native detail |
+| `2×2` | 4 | 75% | ~333×349px | Hero props, furniture, large appliances, modular architecture |
+| `3×3` | 9 | 88.9% | ~228×219px | Standard/medium props, TV equipment, sci-fi/fantasy props, environmental effects |
+| `4×4` | 16 | 93.8% | ~185×185px | Small props, tableware, food, handhelds, icons, UI, background dressing |
+
+**Strict full-sheet rule.** Never prompt a partial or sparse grid with empty cells. Models collapse empty cells and break alignment. Always pack a full `4×4`, `3×3`, or `2×2` sheet. Route remainders to a matching full shape: 4 leftovers → `2×2`, 2 leftovers → `2×1` or two `1×1`s, 1 leftover → `1×1`.
+
+**Sheet prompt constraints.** Solid bright magenta background (`#FF00FF`), one centered isolated item per cell, generous magenta margins and gutters, nothing crossing a cell border, zero labels, zero numbers, zero gridlines, zero borders.
+
+Tiles, backgrounds, buildings, trees and other large singles stay `1×1`.
 
 ## Query
 
@@ -114,7 +129,18 @@ python3 /workspace/game-assets/serve.py --port 8790
 - `specs` / `batches` / `claims` — generation queue with work leases.
 - `embeddings` — reserved. **Do not run CLIP on this box.** A later Orbit bee can fill it.
 
-Post-process is Pillow/numpy only, nice'd and sequential per worker: magenta (or uniform-corner) key, trim, canvas fit, nearest-neighbor + palette snap for pixel packs, thumbs, palette extract, dHash dedupe, QA flags (empty, checkerboard, leftover magenta).
+Post-process is Pillow/numpy only, nice'd and sequential per worker.
+
+**Adaptive chroma key.** Sample the outer 8px border median instead of assuming pure `(255, 0, 255)`. Image generation drifts about 65% of calls toward hot pink `(231–247, 5–10, 128–155)`. Then run a 4-pass alpha chain:
+
+1. Border-seeded flood fill for the exterior backdrop, which protects interior pink subjects such as frosting, tomatoes, and clothing.
+2. Strict chroma-dominant keying for trapped interior pockets (mug handles, chair legs, glasses frames, tripods).
+3. Soft fringe alpha ramp.
+4. Magenta/hot-pink despill on edge pixels.
+
+**Hybrid gutter-valley slicing.** Search ±14% around each nominal cut `k*W/N` and `k*H/N` for the minimum foreground density. That absorbs up to about 42px of real model grid drift without chopping edges.
+
+Then trim, fit the canvas, nearest-neighbor + palette snap for pixel packs, write thumbs, extract a palette, dHash-dedupe, and flag QA problems (empty, checkerboard, leftover magenta).
 
 Pending batches are ordered by `queue_pos`, a variety round-robin across category × style pack × genre (subcategory). Each shard (`queue_pos % 4`) therefore sees a mix from the start. Counts of each type are unchanged.
 
