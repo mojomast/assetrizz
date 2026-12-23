@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "cozy_cartoon.tavern_interior.01",
+  "subject_id": "tavern_interior",
+  "version": "1.0.0",
+  "name": "Cozy cartoon tavern interior",
+  "category": "backgrounds",
+  "subcategory": "scene",
+  "style_pack": "cozy_cartoon",
+  "source_path": "assets/cozy_cartoon/backgrounds/scene/tavern_interior_wide.png",
+  "source_slug": "cozy_cartoon/backgrounds/scene/tavern_interior_wide",
+  "content_fingerprint": "21a4dec029a082f17535d0c92b25f8be56bd838c5f65217114b8dae4bb553432",
+  "license": "original, generated for Kyle Durepos",
+  "review_status": "pending",
+  "width": 1280,
+  "height": 720,
+  "location_type": "tavern",
+  "era": "timeless_illustrated",
+  "genre": [
+    "television",
+    "animation"
+  ],
+  "time_of_day": "interior_practical",
+  "weather": "none",
+  "capacity": {
+    "recommended_actors": 4,
+    "background_extras": 2
+  },
+  "geometry": {
+    "measured": false,
+    "horizon_y": 0.48,
+    "floor_plane_y": 0.7,
+    "camera_height": "eye_level",
+    "perspective": "one_point",
+    "walkable_polygon": [
+      [
+        0.08,
+        0.68
+      ],
+      [
+        0.92,
+        0.68
+      ],
+      [
+        0.96,
+        0.96
+      ],
+      [
+        0.04,
+        0.96
+      ]
+    ],
+    "restricted_polygons": []
+  },
+  "anchors": {
+    "entrance": [
+      0.08,
+      0.78
+    ],
+    "bar": [
+      0.48,
+      0.62
+    ],
+    "hearth": [
+      0.78,
+      0.64
+    ],
+    "table_01": [
+      0.22,
+      0.78
+    ]
+  },
+  "staging": {
+    "standing": {
+      "center": [
+        0.5,
+        0.82
+      ]
+    },
+    "seated": {
+      "table_01": [
+        0.24,
+        0.8
+      ]
+    },
+    "entrances": {
+      "main": [
+        0.08,
+        0.78
+      ]
+    },
+    "exits": {
+      "main": [
+        0.08,
+        0.78
+      ]
+    },
+    "interactions": {}
+  },
+  "camera_presets": [
+    "establishing_wide",
+    "medium",
+    "reaction"
+  ],
+  "recommended_framing": "leave lower third clear for titles",
+  "actor_scale_by_depth": [
+    {
+      "y": 0.7,
+      "scale": 0.72
+    },
+    {
+      "y": 0.9,
+      "scale": 1.0
+    }
+  ],
+  "safe_title_region": [
+    0.08,
+    0.04,
+    0.92,
+    0.18
+  ],
+  "safe_subtitle_region": [
+    0.1,
+    0.86,
+    0.9,
+    0.96
+  ],
+  "lighting": {
+    "time": "interior",
+    "temperature": "warm",
+    "direction": "upper_left",
+    "dominant_palette": [
+      "#F1EBD9",
+      "#B2824D",
+      "#8E5731",
+      "#614E28",
+      "#6C3A20",
+      "#533116"
+    ]
+  },
+  "ambience": [
+    "room_tone"
+  ],
+  "variants": [
+    "default"
+  ],
+  "notes": "Geometry is estimated from the plate, not surveyed from a production layout. Furniture is baked into the existing scene."
+}

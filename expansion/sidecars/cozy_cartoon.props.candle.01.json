@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "cozy_cartoon.props.candle.01",
+  "subject_id": "candle",
+  "version": "1.0.0",
+  "name": "Cozy cartoon lit candle",
+  "description": "candle (lit), Cozy cartoon props / object",
+  "category": "props",
+  "subcategory": "object",
+  "style_pack": "cozy_cartoon",
+  "tags": [
+    "props",
+    "object",
+    "candle",
+    "lit",
+    "cozy_cartoon",
+    "384x384",
+    ".png",
+    "cartoon",
+    "cozy"
+  ],
+  "aliases": [
+    "candle",
+    "taper candle",
+    "lit candle"
+  ],
+  "source_path": "assets/cozy_cartoon/props/object/candle_lit.png",
+  "source_slug": "cozy_cartoon/props/object/candle_lit",
+  "content_fingerprint": "6f2b80903dc1ed55fad17bddcb58ce57b233091a38a9efa027a594daf9bca52b",
+  "creation_method": "existing_library_enrichment",
+  "generation_pipeline_version": "tv-expansion-infra-1",
+  "license": "original, generated for Kyle Durepos",
+  "attribution": "Kyle Durepos",
+  "originality_status": "original",
+  "review_status": "pending",
+  "image": {
+    "width": 384,
+    "height": 384,
+    "format": "PNG",
+    "color_space": "sRGB",
+    "has_alpha": true,
+    "alpha_bbox": [
+      87,
+      5,
+      296,
+      379
+    ],
+    "original_canvas": [
+      384,
+      384
+    ],
+    "cropped_size": [
+      209,
+      374
+    ],
+    "transparent_padding": {
+      "left": 87,
+      "top": 5,
+      "right": 88,
+      "bottom": 5
+    }
+  },
+  "geometry": {
+    "measured": true,
+    "pivot": [
+      0.5,
+      1.0
+    ],
+    "ground_contact": [
+      0.5,
+      1.0
+    ],
+    "visual_center": [
+      0.5,
+      0.5
+    ],
+    "preferred_display_px": 384,
+    "min_useful_display_px": 64,
+    "max_recommended_scale": 2.0,
+    "orientation": "three_quarter",
+    "facing": "front",
+    "perspective": "three_quarter",
+    "camera_angle": "eye_level",
+    "tileable": false,
+    "mirror_safe": false,
+    "rotation_safe": false
+  },
+  "placement": {
+    "surface": "table",
+    "pivot": [
+      0.5,
+      1.0
+    ]
+  },
+  "semantic": {
+    "object_identity": "candle",
+    "locations": [
+      "tavern",
+      "dining_room",
+      "mystery"
+    ],
+    "suggested_substitutes": [],
+    "incompatible_uses": [
+      "do_not_substitute_unrelated_fantasy_weapons"
+    ]
+  },
+  "locations": [
+    "tavern",
+    "dining_room",
+    "mystery"
+  ],
+  "affordances": [
+    "holdable",
+    "usable"
+  ],
+  "anchors": {
+    "wick": [
+      0.5,
+      0.18
+    ],
+    "base": [
+      0.5,
+      0.92
+    ]
+  },
+  "mirror_safe": false,
+  "states": {
+    "default": "on",
+    "available": [
+      "on"
+    ],
+    "transitions": []
+  }
+}

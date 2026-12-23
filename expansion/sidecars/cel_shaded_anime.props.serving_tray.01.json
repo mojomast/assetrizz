@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "id": "cel_shaded_anime.props.serving_tray.01",
+  "subject_id": "serving_tray",
+  "version": "1.0.0",
+  "name": "Cel-shaded tea tray",
+  "description": "tea tray (plain), Cel-shaded anime furniture / small",
+  "category": "furniture",
+  "subcategory": "small",
+  "style_pack": "cel_shaded_anime",
+  "tags": [
+    "furniture",
+    "small",
+    "tea_tray",
+    "plain",
+    "cel_shaded_anime",
+    "384x384",
+    ".png",
+    "cel",
+    "cel-shaded",
+    "anime-inspired",
+    "interior",
+    "decor"
+  ],
+  "aliases": [
+    "serving tray",
+    "tea tray",
+    "waiter tray"
+  ],
+  "source_path": "assets/cel_shaded_anime/furniture/small/tea_tray_plain.png",
+  "source_slug": "cel_shaded_anime/furniture/small/tea_tray_plain",
+  "content_fingerprint": "78657350ed553845436e5fd76900dbabb347a0e700aaedefe02565853cb561f2",
+  "creation_method": "existing_library_enrichment",
+  "generation_pipeline_version": "tv-expansion-infra-1",
+  "license": "original, generated for Kyle Durepos",
+  "attribution": "Kyle Durepos",
+  "originality_status": "original",
+  "review_status": "pending",
+  "image": {
+    "width": 384,
+    "height": 384,
+    "format": "PNG",
+    "color_space": "sRGB",
+    "has_alpha": true,
+    "alpha_bbox": [
+      4,
+      169,
+      380,
+      380
+    ],
+    "original_canvas": [
+      384,
+      384
+    ],
+    "cropped_size": [
+      376,
+      211
+    ],
+    "transparent_padding": {
+      "left": 4,
+      "top": 169,
+      "right": 4,
+      "bottom": 4
+    }
+  },
+  "geometry": {
+    "measured": true,
+    "pivot": [
+      0.5,
+      1.0
+    ],
+    "ground_contact": [
+      0.5,
+      1.0
+    ],
+    "visual_center": [
+      0.5,
+      0.5
+    ],
+    "preferred_display_px": 384,
+    "min_useful_display_px": 64,
+    "max_recommended_scale": 2.0,
+    "orientation": "three_quarter",
+    "facing": "front",
+    "perspective": "three_quarter",
+    "camera_angle": "eye_level",
+    "tileable": false,
+    "mirror_safe": false,
+    "rotation_safe": false
+  },
+  "placement": {
+    "surface": "table",
+    "pivot": [
+      0.5,
+      1.0
+    ]
+  },
+  "semantic": {
+    "object_identity": "serving_tray",
+    "locations": [
+      "restaurant",
+      "cafe",
+      "kitchen"
+    ],
+    "suggested_substitutes": [],
+    "incompatible_uses": [
+      "do_not_substitute_unrelated_fantasy_weapons"
+    ]
+  },
+  "locations": [
+    "restaurant",
+    "cafe",
+    "kitchen"
+  ],
+  "affordances": [
+    "holdable",
+    "placeable_on"
+  ],
+  "anchors": {
+    "left_hand_grip": [
+      0.18,
+      0.55
+    ],
+    "right_hand_grip": [
+      0.82,
+      0.55
+    ],
+    "surface_center": [
+      0.5,
+      0.48
+    ]
+  },
+  "mirror_safe": false
+}
