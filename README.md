@@ -417,6 +417,8 @@ A 4.7 MB compressed catalog is bundled with the plugin, so search works right af
 
 Bulk downloads are user-initiated only: click **Download library** in the pane or run `python -m assetrizz_plugin.cli`. That is not a model tool.
 
+**Sound effects and music:** since plugin `0.3.0` (on `assetrizz-hermes` `main`), the plugin also ships an `assetrizz_audio` tool. It synthesizes original sound effects and exports them for Godot, Unity, Unreal, Roblox, the web or generic WAV, and it writes instrumental music as validated MIDI, with optional audio rendering when you configure your own FluidSynth setup. Usage, settings and licensing are in the [plugin README's Audio section](https://github.com/mojomast/assetrizz-hermes#audio). This library itself holds no audio files, and the superseded in-tree `plugin/` copy does not include the audio tool.
+
 The in-tree [`plugin/`](plugin/) directory is a snapshot of the same plugin and is **superseded** by `assetrizz-hermes`. Prefer the standalone repo for installs, issues and catalog pins; full notes are in the [plugin README](https://github.com/mojomast/assetrizz-hermes#readme). The scene JSON for the example below is at [`docs/example-scene.json`](docs/example-scene.json).
 
 An example scene composed from real `pixel_32` tiles, trees, a roadside inn, a ranger and a hare:
