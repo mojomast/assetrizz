@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "id": "dark_scifi.spaceship_corridor.01",
+  "subject_id": "spaceship_corridor",
+  "version": "1.0.0",
+  "name": "Dark sci-fi corridor",
+  "category": "backgrounds",
+  "subcategory": "scene",
+  "style_pack": "dark_scifi",
+  "source_path": "assets/dark_scifi/backgrounds/scene/sci_fi_corridor_wide.png",
+  "source_slug": "dark_scifi/backgrounds/scene/sci_fi_corridor_wide",
+  "content_fingerprint": "602cffe819b5c45e49ce712d741e604da3044c95d9277c30cdd3e7923126fa5d",
+  "license": "original, generated for Kyle Durepos",
+  "review_status": "pending",
+  "width": 1280,
+  "height": 720,
+  "location_type": "spaceship_corridor",
+  "era": "timeless_illustrated",
+  "genre": [
+    "television",
+    "animation"
+  ],
+  "time_of_day": "interior_practical",
+  "weather": "none",
+  "capacity": {
+    "recommended_actors": 3,
+    "background_extras": 0
+  },
+  "geometry": {
+    "measured": false,
+    "horizon_y": 0.48,
+    "floor_plane_y": 0.7,
+    "camera_height": "eye_level",
+    "perspective": "one_point",
+    "walkable_polygon": [
+      [
+        0.08,
+        0.68
+      ],
+      [
+        0.92,
+        0.68
+      ],
+      [
+        0.96,
+        0.96
+      ],
+      [
+        0.04,
+        0.96
+      ]
+    ],
+    "restricted_polygons": []
+  },
+  "anchors": {
+    "entrance": [
+      0.5,
+      0.92
+    ],
+    "vanishing_point": [
+      0.5,
+      0.48
+    ],
+    "left_door": [
+      0.12,
+      0.62
+    ],
+    "right_door": [
+      0.88,
+      0.62
+    ]
+  },
+  "staging": {
+    "standing": {
+      "center": [
+        0.5,
+        0.82
+      ]
+    },
+    "seated": {
+      "table_01": [
+        0.24,
+        0.8
+      ]
+    },
+    "entrances": {
+      "main": [
+        0.5,
+        0.92
+      ]
+    },
+    "exits": {
+      "main": [
+        0.5,
+        0.92
+      ]
+    },
+    "interactions": {}
+  },
+  "camera_presets": [
+    "establishing_wide",
+    "medium",
+    "reaction"
+  ],
+  "recommended_framing": "leave lower third clear for titles",
+  "actor_scale_by_depth": [
+    {
+      "y": 0.7,
+      "scale": 0.72
+    },
+    {
+      "y": 0.9,
+      "scale": 1.0
+    }
+  ],
+  "safe_title_region": [
+    0.08,
+    0.04,
+    0.92,
+    0.18
+  ],
+  "safe_subtitle_region": [
+    0.1,
+    0.86,
+    0.9,
+    0.96
+  ],
+  "lighting": {
+    "time": "interior",
+    "temperature": "cool",
+    "direction": "upper_left",
+    "dominant_palette": [
+      "#2A384B",
+      "#17212E",
+      "#111823",
+      "#0B131D",
+      "#090E16",
+      "#050B13"
+    ]
+  },
+  "ambience": [
+    "room_tone"
+  ],
+  "variants": [
+    "default"
+  ],
+  "notes": "Geometry is estimated from the plate, not surveyed from a production layout. Furniture is baked into the existing scene."
+}

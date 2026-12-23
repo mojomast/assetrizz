@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "consumer": "mojomast/assetrizz-shorts-studio",
+  "coordinate_convention": "normalized 0-1, origin top-left, x right, y down",
+  "compositions": [
+    {
+      "id": "demo_01_seated_restaurant",
+      "title": "Character seated at a restaurant table",
+      "demonstration": 1,
+      "status": "resolvable_with_fallbacks",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "slug": "cozy_cartoon/backgrounds/scene/tavern_interior_wide",
+          "path": "assets/cozy_cartoon/backgrounds/scene/tavern_interior_wide.png",
+          "subject_id": "tavern_interior",
+          "fallback": true
+        },
+        {
+          "id": "table",
+          "role": "furniture",
+          "draw_order": 1,
+          "slug": "cozy_cartoon/furniture/medium/dining_table_plain",
+          "path": "assets/cozy_cartoon/furniture/medium/dining_table_plain.png",
+          "subject_id": "dining_table",
+          "anchor": [0.28, 0.82]
+        },
+        {
+          "id": "chair",
+          "role": "furniture",
+          "draw_order": 2,
+          "slug": "cozy_cartoon/props/object/wooden_chair_plain",
+          "path": "assets/cozy_cartoon/props/object/wooden_chair_plain.png",
+          "subject_id": "dining_chair",
+          "anchor": [0.24, 0.84]
+        },
+        {
+          "id": "actor",
+          "role": "character",
+          "draw_order": 3,
+          "character_id": "rigchar_0312_average_musician",
+          "anchor": [0.24, 0.80]
+        }
+      ],
+      "actions": [{ "type": "sit", "actor": "actor", "target": "chair" }],
+      "diagnostics": [
+        {
+          "code": "FALLBACK_ENVIRONMENT",
+          "subject_id": "casual_restaurant_dining_room",
+          "message": "Casual restaurant dining room is missing; tavern_interior is a fallback plate with baked furniture."
+        }
+      ]
+    },
+    {
+      "id": "demo_02_waiter_tray",
+      "title": "Waiter holding a serving tray",
+      "demonstration": 2,
+      "status": "partial",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "slug": "cozy_cartoon/backgrounds/scene/tavern_interior_wide",
+          "path": "assets/cozy_cartoon/backgrounds/scene/tavern_interior_wide.png",
+          "fallback": true
+        },
+        {
+          "id": "actor",
+          "role": "character",
+          "draw_order": 1,
+          "character_id": "rigchar_0312_average_musician",
+          "anchor": [0.46, 0.86]
+        },
+        {
+          "id": "tray",
+          "role": "prop",
+          "draw_order": 2,
+          "slug": "cel_shaded_anime/furniture/small/tea_tray_plain",
+          "path": "assets/cel_shaded_anime/furniture/small/tea_tray_plain.png",
+          "subject_id": "serving_tray",
+          "fallback": true,
+          "anchor": [0.52, 0.58]
+        }
+      ],
+      "actions": [{ "type": "hold", "actor": "actor", "target": "tray", "hand": "right" }],
+      "diagnostics": [
+        {
+          "code": "STYLE_MISMATCH",
+          "subject_id": "serving_tray",
+          "message": "No cozy_cartoon serving tray exists; cel_shaded_anime tea_tray is a cross-style fallback."
+        }
+      ]
+    },
+    {
+      "id": "demo_03_refrigerator_open",
+      "title": "Refrigerator opening",
+      "demonstration": 3,
+      "status": "blocked_missing_assets",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "missing": true,
+          "subject_id": "modern_residential_kitchen"
+        },
+        {
+          "id": "fridge",
+          "role": "prop",
+          "draw_order": 1,
+          "missing": true,
+          "subject_id": "refrigerator",
+          "state": "opening"
+        }
+      ],
+      "actions": [{ "type": "set_state", "target": "fridge", "from": "closed", "to": "open" }],
+      "diagnostics": [
+        {
+          "code": "MISSING_ASSET",
+          "subject_id": "refrigerator",
+          "message": "No refrigerator artwork or open/closed states exist in the current library."
+        },
+        {
+          "code": "MISSING_ASSET",
+          "subject_id": "modern_residential_kitchen",
+          "message": "No residential kitchen environment exists."
+        }
+      ]
+    },
+    {
+      "id": "demo_04_espresso_dispense",
+      "title": "Espresso machine dispensing into a cup",
+      "demonstration": 4,
+      "status": "blocked_missing_assets",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "missing": true,
+          "subject_id": "coffee_shop_counter"
+        },
+        {
+          "id": "machine",
+          "role": "prop",
+          "draw_order": 1,
+          "missing": true,
+          "subject_id": "espresso_machine",
+          "state": "brewing"
+        },
+        {
+          "id": "cup",
+          "role": "prop",
+          "draw_order": 2,
+          "accessory_id": "ceramic_mug_right_hand_prop",
+          "path": "gallery/assets/accessories/ceramic_mug_right_hand_prop.webp",
+          "subject_id": "coffee_mug",
+          "fallback": true
+        }
+      ],
+      "actions": [{ "type": "dispense", "source": "machine", "target": "cup" }],
+      "diagnostics": [
+        {
+          "code": "MISSING_ASSET",
+          "subject_id": "espresso_machine",
+          "message": "No espresso machine exists."
+        },
+        {
+          "code": "FALLBACK_PROP",
+          "subject_id": "coffee_mug",
+          "message": "ceramic_mug_right_hand_prop can stand in as a cup, but it is a rig accessory, not a counter prop."
+        }
+      ]
+    },
+    {
+      "id": "demo_05_presenter_desk",
+      "title": "Television presenter behind a desk",
+      "demonstration": 5,
+      "status": "blocked_missing_assets",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "missing": true,
+          "subject_id": "modern_news_studio"
+        },
+        {
+          "id": "desk",
+          "role": "furniture",
+          "draw_order": 1,
+          "missing": true,
+          "subject_id": "news_anchor_desk"
+        },
+        {
+          "id": "actor",
+          "role": "character",
+          "draw_order": 2,
+          "character_id": "rigchar_0312_average_musician",
+          "anchor": [0.50, 0.78]
+        }
+      ],
+      "actions": [{ "type": "present", "actor": "actor" }],
+      "diagnostics": [
+        {
+          "code": "MISSING_ASSET",
+          "subject_id": "modern_news_studio",
+          "message": "No news studio plate exists. RizzTV currently uses procedural desk sets."
+        }
+      ]
+    },
+    {
+      "id": "demo_06_six_person_debate",
+      "title": "Six-person debate",
+      "demonstration": 6,
+      "status": "blocked_missing_assets",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "missing": true,
+          "subject_id": "political_debate_stage"
+        },
+        {
+          "id": "actor_1",
+          "role": "character",
+          "draw_order": 1,
+          "character_id": "rigchar_0312_average_musician",
+          "anchor": [0.18, 0.82]
+        }
+      ],
+      "actions": [{ "type": "debate", "capacity": 6 }],
+      "diagnostics": [
+        {
+          "code": "MISSING_ASSET",
+          "subject_id": "political_debate_stage",
+          "message": "No debate stage or six-seat staging metadata exists."
+        }
+      ]
+    },
+    {
+      "id": "demo_07_railway_station_enter",
+      "title": "Character entering a railway station",
+      "demonstration": 7,
+      "status": "blocked_missing_assets",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "bg",
+          "role": "environment",
+          "draw_order": 0,
+          "missing": true,
+          "subject_id": "railway_station_platform"
+        },
+        {
+          "id": "clock",
+          "role": "prop",
+          "draw_order": 1,
+          "slug": "cozy_cartoon/furniture/medium/longcase_clock_plain",
+          "path": "assets/cozy_cartoon/furniture/medium/longcase_clock_plain.png",
+          "subject_id": "grandfather_clock",
+          "fallback": true,
+          "anchor": [0.82, 0.78]
+        },
+        {
+          "id": "actor",
+          "role": "character",
+          "draw_order": 2,
+          "character_id": "rigchar_0312_average_musician",
+          "anchor": [0.20, 0.86]
+        }
+      ],
+      "actions": [{ "type": "enter", "actor": "actor", "anchor": "entrance" }],
+      "diagnostics": [
+        {
+          "code": "MISSING_ASSET",
+          "subject_id": "railway_station_platform",
+          "message": "No railway platform environment exists. A longcase clock can dress a later station set."
+        }
+      ]
+    },
+    {
+      "id": "demo_08_spaceship_exterior_motion",
+      "title": "Spaceship with animated exterior scenery",
+      "demonstration": 8,
+      "status": "partial",
+      "canvas": { "width": 1280, "height": 720 },
+      "layers": [
+        {
+          "id": "exterior",
+          "role": "background",
+          "draw_order": 0,
+          "slug": "dark_scifi/backgrounds/scene/star_field_wide",
+          "path": "assets/dark_scifi/backgrounds/scene/star_field_wide.png",
+          "subject_id": "star_field",
+          "fallback": true
+        },
+        {
+          "id": "interior",
+          "role": "environment",
+          "draw_order": 1,
+          "slug": "dark_scifi/backgrounds/scene/sci_fi_corridor_wide",
+          "path": "assets/dark_scifi/backgrounds/scene/sci_fi_corridor_wide.png",
+          "subject_id": "spaceship_corridor"
+        },
+        {
+          "id": "actor",
+          "role": "character",
+          "draw_order": 2,
+          "character_id": "rigchar_0312_average_musician",
+          "anchor": [0.50, 0.88]
+        }
+      ],
+      "actions": [{ "type": "parallax_scroll", "layer": "exterior", "axis": "x" }],
+      "diagnostics": [
+        {
+          "code": "NO_WINDOW_MASK",
+          "subject_id": "spaceship_corridor",
+          "message": "The corridor plate has no window mask, so exterior motion cannot be composited through glass yet."
+        },
+        {
+          "code": "OPAQUE_PARALLAX",
+          "message": "Existing parallax layers are fully opaque and cannot be stacked as true transparent plates."
+        }
+      ]
+    }
+  ]
+}

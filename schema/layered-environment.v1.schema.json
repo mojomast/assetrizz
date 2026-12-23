@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojomast/assetrizz/schema/layered-environment.v1.schema.json",
+  "title": "AssetRizz layered environment sidecar v1",
+  "description": "Optional layer stack for a scene. Flattened preview remains the existing scene plate. Fake layers that duplicate baked-in objects should be rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "style_pack", "flattened_preview", "layers"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "environment_id": { "type": "string" },
+    "style_pack": { "type": "string" },
+    "flattened_preview": { "type": "string", "minLength": 1 },
+    "flattened_preview_slug": { "type": "string" },
+    "review_status": {
+      "type": "string",
+      "enum": ["pending", "reviewed", "rejected", "published"]
+    },
+    "notes": { "type": "string" },
+    "layers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "image_path", "draw_order", "depth"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "role": {
+            "type": "string",
+            "enum": [
+              "sky",
+              "distant_background",
+              "far_architecture",
+              "rear_wall",
+              "floor",
+              "midground_furniture",
+              "interactive_props",
+              "character_staging",
+              "foreground_furniture",
+              "occlusion",
+              "lighting",
+              "atmosphere"
+            ]
+          },
+          "image_path": { "type": "string", "minLength": 1 },
+          "source_slug": { "type": "string" },
+          "normalized_offset": { "$ref": "#/$defs/normalizedPoint" },
+          "draw_order": { "type": "integer" },
+          "depth": { "type": "number" },
+          "parallax_multiplier": { "type": "number" },
+          "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+          "blend_mode": { "type": "string" },
+          "visibility": { "type": "boolean" },
+          "movement_limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "x": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } },
+              "y": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "number" } }
+            }
+          },
+          "tileable": { "type": "boolean" },
+          "related_masks": { "type": "array", "items": { "type": "string" } },
+          "compatible_variants": { "type": "array", "items": { "type": "string" } },
+          "has_true_alpha": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "normalizedPoint": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    }
+  }
+}

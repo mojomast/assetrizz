@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojomast/assetrizz/schema/prop-metadata.v1.schema.json",
+  "title": "AssetRizz prop metadata sidecar v1",
+  "description": "Optional animation-aware sidecar for a static prop, furniture item, accessory, or effect. Existing manifest.jsonl and catalog.json records stay valid without this file.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "subject_id",
+    "version",
+    "name",
+    "category",
+    "style_pack",
+    "source_path",
+    "license",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "subject_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "category": { "type": "string", "minLength": 1 },
+    "subcategory": { "type": "string" },
+    "style_pack": { "type": "string", "minLength": 1 },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "aliases": { "type": "array", "items": { "type": "string" } },
+    "alternate_names": { "type": "array", "items": { "type": "string" } },
+    "parent_asset": { "type": ["string", "null"] },
+    "variant_group": { "type": ["string", "null"] },
+    "related_assets": { "type": "array", "items": { "type": "string" } },
+    "related_subjects": { "type": "array", "items": { "type": "string" } },
+    "collection": { "type": "string" },
+    "source_path": { "type": "string", "minLength": 1 },
+    "source_slug": { "type": "string" },
+    "content_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "creation_method": { "type": "string" },
+    "generation_pipeline_version": { "type": "string" },
+    "license": { "type": "string", "minLength": 1 },
+    "attribution": { "type": "string" },
+    "originality_status": { "type": "string" },
+    "review_status": {
+      "type": "string",
+      "enum": ["pending", "reviewed", "rejected", "published"]
+    },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "format": { "type": "string" },
+        "color_space": { "type": "string" },
+        "has_alpha": { "type": "boolean" },
+        "alpha_bbox": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "original_canvas": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "cropped_size": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "transparent_padding": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "left": { "type": "integer", "minimum": 0 },
+            "top": { "type": "integer", "minimum": 0 },
+            "right": { "type": "integer", "minimum": 0 },
+            "bottom": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measured": { "type": "boolean" },
+        "pivot": { "$ref": "#/$defs/normalizedPoint" },
+        "ground_contact": { "$ref": "#/$defs/normalizedPoint" },
+        "visual_center": { "$ref": "#/$defs/normalizedPoint" },
+        "preferred_display_px": { "type": "integer", "minimum": 1 },
+        "min_useful_display_px": { "type": "integer", "minimum": 1 },
+        "max_recommended_scale": { "type": "number", "exclusiveMinimum": 0 },
+        "orientation": { "type": "string" },
+        "facing": { "type": "string" },
+        "perspective": { "type": "string" },
+        "camera_angle": { "type": "string" },
+        "estimated_width_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "estimated_height_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "physical_width_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "physical_height_cm": { "type": "number", "exclusiveMinimum": 0 },
+        "tileable": { "type": "boolean" },
+        "repeat_direction": { "type": "string" },
+        "mirror_safe": { "type": "boolean" },
+        "rotation_safe": { "type": "boolean" },
+        "safe_crop": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "placement": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "surface": { "type": "string" },
+        "pivot": { "$ref": "#/$defs/normalizedPoint" },
+        "estimated_width_cm": { "type": "number" },
+        "estimated_height_cm": { "type": "number" }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "object_identity": { "type": "string" },
+        "object_function": { "type": "string" },
+        "materials": { "type": "array", "items": { "type": "string" } },
+        "color_palette": { "type": "array", "items": { "type": "string" } },
+        "dominant_colors": { "type": "array", "items": { "type": "string" } },
+        "era": { "type": "string" },
+        "genre_compatibility": { "type": "array", "items": { "type": "string" } },
+        "indoor_outdoor": { "type": "string" },
+        "locations": { "type": "array", "items": { "type": "string" } },
+        "typical_placement": { "type": "string" },
+        "narrative_uses": { "type": "array", "items": { "type": "string" } },
+        "atmosphere": { "type": "array", "items": { "type": "string" } },
+        "scene_types": { "type": "array", "items": { "type": "string" } },
+        "production_formats": { "type": "array", "items": { "type": "string" } },
+        "art_direction": { "type": "string" },
+        "incompatible_uses": { "type": "array", "items": { "type": "string" } },
+        "suggested_substitutes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "locations": { "type": "array", "items": { "type": "string" } },
+    "affordances": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "holdable",
+          "wearable",
+          "edible",
+          "drinkable",
+          "readable",
+          "openable",
+          "closeable",
+          "sittable",
+          "climbable",
+          "pushable",
+          "pullable",
+          "throwable",
+          "breakable",
+          "pourable",
+          "switchable",
+          "attachable",
+          "movable",
+          "usable",
+          "containable",
+          "placeable_on",
+          "dispense_liquid",
+          "place_cup"
+        ]
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/normalizedPoint" }
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "supported_actions": { "type": "array", "items": { "type": "string" } },
+        "required_actor_poses": { "type": "array", "items": { "type": "string" } },
+        "compatible_animation_recipes": { "type": "array", "items": { "type": "string" } },
+        "recommended_handedness": { "type": "string" },
+        "suggested_actor_scale": { "type": "number" },
+        "interaction_distance": { "type": "number" },
+        "contact_constraints": { "type": "array", "items": { "type": "string" } },
+        "suggested_sounds": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": { "type": "string" },
+        "available": { "type": "array", "items": { "type": "string" } },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to"],
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "requires": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    },
+    "suggested_sounds": { "type": "array", "items": { "type": "string" } },
+    "mirror_safe": { "type": "boolean" }
+  },
+  "$defs": {
+    "normalizedPoint": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    }
+  }
+}

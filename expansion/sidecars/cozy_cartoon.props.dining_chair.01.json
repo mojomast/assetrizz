@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "cozy_cartoon.props.dining_chair.01",
+  "subject_id": "dining_chair",
+  "version": "1.0.0",
+  "name": "Cozy cartoon wooden chair",
+  "description": "wooden chair (plain), Cozy cartoon props / object",
+  "category": "props",
+  "subcategory": "object",
+  "style_pack": "cozy_cartoon",
+  "tags": [
+    "props",
+    "object",
+    "wooden_chair",
+    "plain",
+    "cozy_cartoon",
+    "384x384",
+    ".png",
+    "cartoon",
+    "cozy"
+  ],
+  "aliases": [
+    "dining chair",
+    "side chair",
+    "wooden seat"
+  ],
+  "source_path": "assets/cozy_cartoon/props/object/wooden_chair_plain.png",
+  "source_slug": "cozy_cartoon/props/object/wooden_chair_plain",
+  "content_fingerprint": "69d5c474dfd6bf44c3a9ff84fb53cd0979eab121649c39e60d97d6cdccd1ba40",
+  "creation_method": "existing_library_enrichment",
+  "generation_pipeline_version": "tv-expansion-infra-1",
+  "license": "original, generated for Kyle Durepos",
+  "attribution": "Kyle Durepos",
+  "originality_status": "original",
+  "review_status": "pending",
+  "image": {
+    "width": 384,
+    "height": 384,
+    "format": "PNG",
+    "color_space": "sRGB",
+    "has_alpha": true,
+    "alpha_bbox": [
+      63,
+      4,
+      321,
+      380
+    ],
+    "original_canvas": [
+      384,
+      384
+    ],
+    "cropped_size": [
+      258,
+      376
+    ],
+    "transparent_padding": {
+      "left": 63,
+      "top": 4,
+      "right": 63,
+      "bottom": 4
+    }
+  },
+  "geometry": {
+    "measured": true,
+    "pivot": [
+      0.5,
+      1.0
+    ],
+    "ground_contact": [
+      0.5,
+      1.0
+    ],
+    "visual_center": [
+      0.5,
+      0.5
+    ],
+    "preferred_display_px": 384,
+    "min_useful_display_px": 64,
+    "max_recommended_scale": 2.0,
+    "orientation": "three_quarter",
+    "facing": "front",
+    "perspective": "three_quarter",
+    "camera_angle": "eye_level",
+    "tileable": false,
+    "mirror_safe": false,
+    "rotation_safe": false
+  },
+  "placement": {
+    "surface": "floor",
+    "pivot": [
+      0.5,
+      1.0
+    ]
+  },
+  "semantic": {
+    "object_identity": "dining_chair",
+    "locations": [
+      "dining_room",
+      "restaurant",
+      "kitchen"
+    ],
+    "suggested_substitutes": [],
+    "incompatible_uses": [
+      "do_not_substitute_unrelated_fantasy_weapons"
+    ]
+  },
+  "locations": [
+    "dining_room",
+    "restaurant",
+    "kitchen"
+  ],
+  "affordances": [
+    "sittable",
+    "movable"
+  ],
+  "anchors": {
+    "seat": [
+      0.5,
+      0.52
+    ],
+    "ground": [
+      0.5,
+      0.96
+    ]
+  },
+  "mirror_safe": false,
+  "states": {
+    "default": "empty",
+    "available": [
+      "empty",
+      "occupied_compatible"
+    ],
+    "transitions": [
+      {
+        "from": "empty",
+        "to": "occupied_compatible"
+      }
+    ]
+  }
+}

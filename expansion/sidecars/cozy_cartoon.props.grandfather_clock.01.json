@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "cozy_cartoon.props.grandfather_clock.01",
+  "subject_id": "grandfather_clock",
+  "version": "1.0.0",
+  "name": "Cozy cartoon longcase clock",
+  "description": "longcase clock (plain), Cozy cartoon furniture / medium",
+  "category": "furniture",
+  "subcategory": "medium",
+  "style_pack": "cozy_cartoon",
+  "tags": [
+    "furniture",
+    "medium",
+    "longcase_clock",
+    "plain",
+    "cozy_cartoon",
+    "384x384",
+    ".png",
+    "cartoon",
+    "cozy",
+    "interior",
+    "decor"
+  ],
+  "aliases": [
+    "grandfather clock",
+    "longcase clock",
+    "antique clock",
+    "standing clock",
+    "pendulum clock",
+    "hallway clock",
+    "mystery clock",
+    "vintage timepiece"
+  ],
+  "source_path": "assets/cozy_cartoon/furniture/medium/longcase_clock_plain.png",
+  "source_slug": "cozy_cartoon/furniture/medium/longcase_clock_plain",
+  "content_fingerprint": "32a868343aee48c2a2d6fded966e80d763c2b4493bdea134ff1c15f5f86483e7",
+  "creation_method": "existing_library_enrichment",
+  "generation_pipeline_version": "tv-expansion-infra-1",
+  "license": "original, generated for Kyle Durepos",
+  "attribution": "Kyle Durepos",
+  "originality_status": "original",
+  "review_status": "pending",
+  "image": {
+    "width": 384,
+    "height": 384,
+    "format": "PNG",
+    "color_space": "sRGB",
+    "has_alpha": true,
+    "alpha_bbox": [
+      112,
+      2,
+      271,
+      382
+    ],
+    "original_canvas": [
+      384,
+      384
+    ],
+    "cropped_size": [
+      159,
+      380
+    ],
+    "transparent_padding": {
+      "left": 112,
+      "top": 2,
+      "right": 113,
+      "bottom": 2
+    }
+  },
+  "geometry": {
+    "measured": true,
+    "pivot": [
+      0.5,
+      1.0
+    ],
+    "ground_contact": [
+      0.5,
+      1.0
+    ],
+    "visual_center": [
+      0.5,
+      0.5
+    ],
+    "preferred_display_px": 384,
+    "min_useful_display_px": 64,
+    "max_recommended_scale": 2.0,
+    "orientation": "three_quarter",
+    "facing": "front",
+    "perspective": "three_quarter",
+    "camera_angle": "eye_level",
+    "tileable": false,
+    "mirror_safe": false,
+    "rotation_safe": false
+  },
+  "placement": {
+    "surface": "floor",
+    "pivot": [
+      0.5,
+      1.0
+    ]
+  },
+  "semantic": {
+    "object_identity": "grandfather_clock",
+    "locations": [
+      "hallway",
+      "living_room",
+      "station"
+    ],
+    "suggested_substitutes": [],
+    "incompatible_uses": [
+      "do_not_substitute_unrelated_fantasy_weapons"
+    ]
+  },
+  "locations": [
+    "hallway",
+    "living_room",
+    "station"
+  ],
+  "affordances": [
+    "usable"
+  ],
+  "anchors": {
+    "face": [
+      0.5,
+      0.18
+    ],
+    "ground": [
+      0.5,
+      0.97
+    ]
+  },
+  "mirror_safe": false
+}

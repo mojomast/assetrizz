@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojomast/assetrizz/schema/environment-metadata.v1.schema.json",
+  "title": "AssetRizz environment metadata sidecar v1",
+  "description": "Optional staging-aware sidecar for a complete scene plate. Existing background slugs and paths stay unchanged.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "subject_id",
+    "category",
+    "style_pack",
+    "source_path",
+    "width",
+    "height"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "subject_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string" },
+    "name": { "type": "string" },
+    "category": { "type": "string" },
+    "subcategory": { "type": "string" },
+    "style_pack": { "type": "string" },
+    "source_path": { "type": "string" },
+    "source_slug": { "type": "string" },
+    "content_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "license": { "type": "string" },
+    "review_status": {
+      "type": "string",
+      "enum": ["pending", "reviewed", "rejected", "published"]
+    },
+    "width": { "type": "integer", "minimum": 1 },
+    "height": { "type": "integer", "minimum": 1 },
+    "location_type": { "type": "string" },
+    "era": { "type": "string" },
+    "genre": { "type": "array", "items": { "type": "string" } },
+    "time_of_day": { "type": "string" },
+    "weather": { "type": "string" },
+    "capacity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "recommended_actors": { "type": "integer", "minimum": 0 },
+        "background_extras": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "measured": { "type": "boolean" },
+        "horizon_y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "floor_plane_y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "camera_height": { "type": "string" },
+        "perspective": { "type": "string" },
+        "vanishing_points": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/normalizedPoint" }
+        },
+        "walkable_polygon": { "$ref": "#/$defs/normalizedPolygon" },
+        "restricted_polygons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/normalizedPolygon" }
+        }
+      }
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/normalizedPoint" }
+    },
+    "staging": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "standing": { "type": "object", "additionalProperties": { "$ref": "#/$defs/normalizedPoint" } },
+        "seated": { "type": "object", "additionalProperties": { "$ref": "#/$defs/normalizedPoint" } },
+        "entrances": { "type": "object", "additionalProperties": { "$ref": "#/$defs/normalizedPoint" } },
+        "exits": { "type": "object", "additionalProperties": { "$ref": "#/$defs/normalizedPoint" } },
+        "interactions": { "type": "object", "additionalProperties": { "$ref": "#/$defs/normalizedPoint" } }
+      }
+    },
+    "furniture_anchors": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/normalizedPoint" }
+    },
+    "prop_placement_zones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "polygon"],
+        "properties": {
+          "id": { "type": "string" },
+          "polygon": { "$ref": "#/$defs/normalizedPolygon" }
+        }
+      }
+    },
+    "foreground_masks": { "type": "array", "items": { "type": "string" } },
+    "occlusion_polygons": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/normalizedPolygon" }
+    },
+    "camera_presets": { "type": "array", "items": { "type": "string" } },
+    "camera_anchors": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/normalizedPoint" }
+    },
+    "recommended_framing": { "type": "string" },
+    "actor_scale_by_depth": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["y", "scale"],
+        "properties": {
+          "y": { "type": "number", "minimum": 0, "maximum": 1 },
+          "scale": { "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    },
+    "safe_title_region": { "$ref": "#/$defs/normalizedRect" },
+    "safe_subtitle_region": { "$ref": "#/$defs/normalizedRect" },
+    "lighting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "time": { "type": "string" },
+        "temperature": { "type": "string" },
+        "direction": { "type": "string" },
+        "dominant_palette": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "ambience": { "type": "array", "items": { "type": "string" } },
+    "variants": { "type": "array", "items": { "type": "string" } },
+    "compatible_environments": { "type": "array", "items": { "type": "string" } },
+    "related_location_variants": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "normalizedPoint": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "normalizedPolygon": {
+      "type": "array",
+      "minItems": 3,
+      "items": { "$ref": "#/$defs/normalizedPoint" }
+    },
+    "normalizedRect": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number", "minimum": 0, "maximum": 1 }
+    }
+  }
+}

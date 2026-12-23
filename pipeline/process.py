@@ -34,27 +34,91 @@ def _key_distance(rgb: np.ndarray, key: tuple[int, int, int]) -> np.ndarray:
     return np.sqrt(np.sum((rgb.astype(np.int32) - np.array(key, dtype=np.int32)) ** 2, axis=2))
 
 
+def sample_border_median(rgb: np.ndarray, border: int = 8) -> tuple[int, int, int]:
+    """Median RGB of the outer border. Image models often drift #FF00FF toward hot pink."""
+    h, w = rgb.shape[:2]
+    b = max(1, min(int(border), max(1, h // 4), max(1, w // 4)))
+    strips = np.concatenate(
+        [
+            rgb[:b, :, :].reshape(-1, 3),
+            rgb[-b:, :, :].reshape(-1, 3),
+            rgb[:, :b, :].reshape(-1, 3),
+            rgb[:, -b:, :].reshape(-1, 3),
+        ],
+        axis=0,
+    )
+    med = np.median(strips.astype(np.float32), axis=0)
+    return int(round(med[0])), int(round(med[1])), int(round(med[2]))
+
+
+def _looks_like_chroma_backdrop(color: tuple[int, int, int]) -> bool:
+    r, g, b = color
+    return r >= 160 and b >= 90 and g <= 80 and (r - g) >= 80 and (b - g) >= 40
+
+
 def _detect_key_color(rgb: np.ndarray, key: tuple[int, int, int], fuzz: float) -> tuple[tuple[int, int, int], np.ndarray]:
+    sampled = sample_border_median(rgb, border=8)
+    sampled_dist = _key_distance(rgb, sampled)
+    h, w = rgb.shape[:2]
+    border = np.zeros((h, w), dtype=bool)
+    band = max(1, min(8, h // 4, w // 4))
+    border[:band, :] = True
+    border[-band:, :] = True
+    border[:, :band] = True
+    border[:, -band:] = True
+    border_spread = float(np.mean(np.std(rgb[border].astype(np.float32), axis=0)))
+    if border_spread <= 28 and (
+        _looks_like_chroma_backdrop(sampled) or float((sampled_dist < fuzz).mean()) >= 0.04
+    ):
+        return sampled, sampled_dist
     dist = _key_distance(rgb, key)
     if float((dist < fuzz).mean()) >= 0.04:
         return key, dist
-    h, w = rgb.shape[:2]
-    rh, rw = max(1, min(6, h // 8)), max(1, min(6, w // 8))
-    corners = np.concatenate(
-        [
-            rgb[0:rh, 0:rw].reshape(-1, 3),
-            rgb[0:rh, -rw:].reshape(-1, 3),
-            rgb[-rh:, 0:rw].reshape(-1, 3),
-            rgb[-rh:, -rw:].reshape(-1, 3),
-        ]
-    )
-    alt = np.median(corners, axis=0)
-    alt_dist = _key_distance(rgb, tuple(int(x) for x in alt))
-    alt_frac = float((alt_dist < fuzz).mean())
-    corner_spread = float(np.mean(np.std(corners.astype(np.float32), axis=0)))
-    if alt_frac >= 0.12 and corner_spread < 18:
-        return tuple(int(x) for x in alt), alt_dist
-    return key, dist
+    return sampled, sampled_dist
+
+
+def _flood_from_border(candidate: np.ndarray) -> np.ndarray:
+    """4-connected flood fill of candidate pixels that touch the image border."""
+    h, w = candidate.shape
+    visited = np.zeros((h, w), dtype=bool)
+    frontier = np.zeros((h, w), dtype=bool)
+    frontier[0, :] = candidate[0, :]
+    frontier[-1, :] = candidate[-1, :]
+    frontier[:, 0] = candidate[:, 0]
+    frontier[:, -1] = candidate[:, -1]
+    visited |= frontier
+    while frontier.any():
+        dil = frontier.copy()
+        dil[1:, :] |= frontier[:-1, :]
+        dil[:-1, :] |= frontier[1:, :]
+        dil[:, 1:] |= frontier[:, :-1]
+        dil[:, :-1] |= frontier[:, 1:]
+        frontier = dil & candidate & ~visited
+        visited |= frontier
+    return visited
+
+
+def _chroma_dominant(rgb: np.ndarray, key: tuple[int, int, int], dist: np.ndarray, fuzz: float) -> np.ndarray:
+    """Strict key match for enclosed backdrop pockets, not pink frosting or tomatoes."""
+    r = rgb[:, :, 0].astype(np.int16)
+    g = rgb[:, :, 1].astype(np.int16)
+    b = rgb[:, :, 2].astype(np.int16)
+    key_like = (r >= 150) & (b >= 80) & (g <= 90) & ((r - g) >= 70) & ((b - g) >= 30)
+    close = dist < max(18.0, fuzz * 0.72)
+    # Stay near the sampled key so a red tomato is not treated as a pocket.
+    return key_like & close
+
+
+def _dilate(mask: np.ndarray, times: int = 1) -> np.ndarray:
+    m = mask.astype(bool)
+    for _ in range(max(0, times)):
+        p = np.pad(m, 1, mode="constant")
+        m = (
+            p[0:-2, 0:-2] | p[0:-2, 1:-1] | p[0:-2, 2:]
+            | p[1:-1, 0:-2] | p[1:-1, 1:-1] | p[1:-1, 2:]
+            | p[2:, 0:-2] | p[2:, 1:-1] | p[2:, 2:]
+        )
+    return m
 
 
 def despill_rgb(rgb: np.ndarray, key: tuple[int, int, int], strength: np.ndarray) -> np.ndarray:
@@ -104,29 +168,42 @@ def chroma_key(
     fuzz: float = 52.0,
     erode_px: int = 1,
 ) -> Image.Image:
-    """Key a flat backdrop, despill fringe, drop semi-keyed edge pixels, then erode alpha 1px."""
+    """Adaptive 4-pass chroma key.
+
+    1. Border-seeded flood fill removes the exterior backdrop without eating
+       interior pink subjects such as frosting, tomatoes, or clothing.
+    2. Strict chroma-dominant keying clears trapped pockets (mug handles,
+       chair legs, glasses frames, tripods).
+    3. Soft fringe alpha ramp.
+    4. Magenta/hot-pink despill on edge pixels.
+    """
     arr = np.asarray(im.convert("RGBA")).astype(np.int32)
     rgb = arr[:, :, :3]
+    src_alpha = arr[:, :, 3]
     key, dist = _detect_key_color(rgb, key, fuzz)
-    alpha = arr[:, :, 3]
-    hard = dist < fuzz
-    # mid-band = semi-keyed / JPEG ringing around the key
-    semi = (~hard) & (dist < fuzz * 1.55)
-    # despill strength follows closeness to the key
-    fade = np.clip((fuzz * 1.8 - dist) / max(fuzz * 0.8, 1.0), 0, 1)
-    rgb = despill_rgb(rgb, key, fade)
-    # drop keyed + semi-keyed completely (no partial alpha left to snap into red)
-    new_a = np.where(hard | semi | (alpha < 200), 0, 255).astype(np.int32)
-    # leftover magenta/pink after despill also goes
-    k = np.array(key, dtype=np.float32)
-    k_w = k / (k.max() + 1e-6)
-    if k_w[0] > 0.5 and k_w[2] > 0.5 and k_w[1] < 0.5:
-        excess = np.minimum(rgb[:, :, 0], rgb[:, :, 2]) - rgb[:, :, 1]
-        new_a = np.where(excess > 36, 0, new_a)
+
+    candidate = dist < fuzz
+    exterior = _flood_from_border(candidate)
+    trapped = _chroma_dominant(rgb, key, dist, fuzz) & ~exterior
+    hard = exterior | trapped | (src_alpha < 16)
+
+    keep = ~hard
     if erode_px:
-        new_a = np.where(binary_erode(new_a >= 128, erode_px), 255, 0)
+        keep = binary_erode(keep, erode_px)
+        hard = ~keep
+
+    # Soft fringe: only pixels that touch the keyed backdrop.
+    fringe = _dilate(hard, 2) & keep
+    ramp = np.clip((dist - fuzz * 0.55) / max(fuzz * 0.90, 1.0), 0, 1)
+    new_a = np.where(hard, 0, 255).astype(np.float32)
+    new_a = np.where(fringe, np.minimum(new_a, ramp * 255.0), new_a)
+
+    fade = np.zeros(dist.shape, dtype=np.float32)
+    fade[fringe | hard] = np.clip((fuzz * 1.8 - dist[fringe | hard]) / max(fuzz * 0.8, 1.0), 0, 1)
+    rgb = despill_rgb(rgb, key, fade)
+
     arr[:, :, :3] = np.clip(rgb, 0, 255).astype(np.int32)
-    arr[:, :, 3] = new_a
+    arr[:, :, 3] = np.clip(new_a, 0, 255).astype(np.int32)
     clear = arr[:, :, 3] == 0
     arr[clear, 0] = 0
     arr[clear, 1] = 0
@@ -505,6 +582,38 @@ def isolate_main_component(
     return Image.fromarray(arr.astype(np.uint8), "RGBA")
 
 
+def _foreground_density(im: Image.Image, key: tuple[int, int, int], fuzz: float = 52.0) -> np.ndarray:
+    arr = np.asarray(im.convert("RGBA"))
+    rgb = arr[:, :, :3]
+    sampled, dist = _detect_key_color(rgb, key, fuzz)
+    del sampled
+    return (dist >= fuzz).astype(np.float32)
+
+
+def _valley_cuts(density_1d: np.ndarray, n: int, size: int) -> list[int]:
+    """Place n-1 cuts near k*size/n, snapping to the lowest foreground density within ±14%."""
+    cuts = [0]
+    if n <= 1:
+        return [0, size]
+    cell = size / float(n)
+    radius = max(1, int(round(cell * 0.14)))
+    for k in range(1, n):
+        nominal = int(round(k * cell))
+        lo = max(cuts[-1] + 1, nominal - radius)
+        hi = min(size - (n - k), nominal + radius)
+        if hi < lo:
+            cuts.append(min(size - 1, max(cuts[-1] + 1, nominal)))
+            continue
+        window = density_1d[lo : hi + 1]
+        min_val = float(window.min())
+        candidates = np.where(window <= min_val + 1e-6)[0]
+        # Prefer the valley closest to the nominal cut.
+        best = int(candidates[np.argmin(np.abs((candidates + lo) - nominal))])
+        cuts.append(lo + best)
+    cuts.append(size)
+    return cuts
+
+
 def slice_grid(
     im: Image.Image,
     grid_w: int,
@@ -512,27 +621,27 @@ def slice_grid(
     gutter_guess: bool = True,
     key: tuple[int, int, int] = MAGENTA,
 ) -> list[Image.Image]:
-    """Slice a regular grid, then keep only the largest central component in each cell."""
+    """Slice a sheet on density valleys so modest model grid drift does not chop edges."""
     W, H = im.size
-    cell_w = W / grid_w
-    cell_h = H / grid_h
-    inset_x = inset_y = 0
-    if gutter_guess and grid_w > 1:
-        # tighter than a full gutter, just enough to avoid the seam itself
-        inset_x = max(1, int(cell_w * 0.03))
-        inset_y = max(1, int(cell_h * 0.03))
+    if gutter_guess and grid_w * grid_h > 1:
+        density = _foreground_density(im, key)
+        col_density = density.mean(axis=0)
+        row_density = density.mean(axis=1)
+        xs = _valley_cuts(col_density, grid_w, W)
+        ys = _valley_cuts(row_density, grid_h, H)
+    else:
+        xs = [int(round(c * W / grid_w)) for c in range(grid_w)] + [W]
+        ys = [int(round(r * H / grid_h)) for r in range(grid_h)] + [H]
     cells = []
     for r in range(grid_h):
         for c in range(grid_w):
-            left = int(round(c * cell_w)) + inset_x
-            top = int(round(r * cell_h)) + inset_y
-            right = int(round((c + 1) * cell_w)) - inset_x
-            bottom = int(round((r + 1) * cell_h)) - inset_y
+            left, right = xs[c], xs[c + 1]
+            top, bottom = ys[r], ys[r + 1]
             if right <= left or bottom <= top:
-                left = int(round(c * cell_w))
-                top = int(round(r * cell_h))
-                right = int(round((c + 1) * cell_w))
-                bottom = int(round((r + 1) * cell_h))
+                left = int(round(c * W / grid_w))
+                right = int(round((c + 1) * W / grid_w))
+                top = int(round(r * H / grid_h))
+                bottom = int(round((r + 1) * H / grid_h))
             cell = im.crop((left, top, right, bottom))
             if grid_w * grid_h > 1:
                 cell = isolate_main_component(cell, key=key)

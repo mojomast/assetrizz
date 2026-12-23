@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "dark_scifi.night_town.layers.01",
+  "environment_id": "dark_scifi.spaceship_corridor.01",
+  "style_pack": "dark_scifi",
+  "flattened_preview": "assets/dark_scifi/backgrounds/scene/sci_fi_corridor_wide.png",
+  "flattened_preview_slug": "dark_scifi/backgrounds/scene/sci_fi_corridor_wide",
+  "review_status": "pending",
+  "notes": "Existing parallax files are fully opaque plates, not true transparent layers. This sidecar records the current stack and flags that limitation.",
+  "layers": [
+    {
+      "id": "dark_scifi.night_town.sky",
+      "role": "sky",
+      "image_path": "assets/dark_scifi/backgrounds/parallax/night_town_sky_sky.png",
+      "normalized_offset": [
+        0.0,
+        0.0
+      ],
+      "draw_order": 0,
+      "depth": 0.1,
+      "parallax_multiplier": 0.2,
+      "opacity": 1.0,
+      "blend_mode": "normal",
+      "visibility": true,
+      "tileable": false,
+      "has_true_alpha": false
+    },
+    {
+      "id": "dark_scifi.night_town.distant_background",
+      "role": "distant_background",
+      "image_path": "assets/dark_scifi/backgrounds/parallax/night_town_far_far.png",
+      "normalized_offset": [
+        0.0,
+        0.0
+      ],
+      "draw_order": 1,
+      "depth": 0.3,
+      "parallax_multiplier": 0.4,
+      "opacity": 1.0,
+      "blend_mode": "normal",
+      "visibility": true,
+      "tileable": false,
+      "has_true_alpha": false
+    },
+    {
+      "id": "dark_scifi.night_town.far_architecture",
+      "role": "far_architecture",
+      "image_path": "assets/dark_scifi/backgrounds/parallax/night_town_mid_mid.png",
+      "normalized_offset": [
+        0.0,
+        0.0
+      ],
+      "draw_order": 2,
+      "depth": 0.6,
+      "parallax_multiplier": 0.7,
+      "opacity": 1.0,
+      "blend_mode": "normal",
+      "visibility": true,
+      "tileable": false,
+      "has_true_alpha": false
+    },
+    {
+      "id": "dark_scifi.night_town.occlusion",
+      "role": "occlusion",
+      "image_path": "assets/dark_scifi/backgrounds/parallax/night_town_near_near.png",
+      "normalized_offset": [
+        0.0,
+        0.0
+      ],
+      "draw_order": 3,
+      "depth": 0.9,
+      "parallax_multiplier": 1.1,
+      "opacity": 1.0,
+      "blend_mode": "normal",
+      "visibility": true,
+      "tileable": false,
+      "has_true_alpha": false
+    }
+  ]
+}

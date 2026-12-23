@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mojomast/assetrizz/schema/composition.v1.schema.json",
+  "title": "AssetRizz consumer composition examples v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "consumer", "coordinate_convention", "compositions"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "consumer": { "type": "string" },
+    "coordinate_convention": { "type": "string" },
+    "compositions": {
+      "type": "array",
+      "minItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "demonstration", "canvas", "layers", "diagnostics"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "demonstration": { "type": "integer", "minimum": 1, "maximum": 8 },
+          "status": {
+            "type": "string",
+            "enum": ["resolvable_with_fallbacks", "blocked_missing_assets", "partial"]
+          },
+          "canvas": {
+            "type": "object",
+            "required": ["width", "height"],
+            "properties": {
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 }
+            }
+          },
+          "layers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["id", "role", "draw_order"],
+              "properties": {
+                "id": { "type": "string" },
+                "role": { "type": "string" },
+                "draw_order": { "type": "integer" },
+                "slug": { "type": "string" },
+                "path": { "type": "string" },
+                "character_id": { "type": "string" },
+                "accessory_id": { "type": "string" },
+                "subject_id": { "type": "string" },
+                "state": { "type": "string" },
+                "anchor": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": { "type": "number", "minimum": 0, "maximum": 1 }
+                },
+                "fallback": { "type": "boolean" },
+                "missing": { "type": "boolean" }
+              }
+            }
+          },
+          "actions": { "type": "array", "items": { "type": "object" } },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["code", "message"],
+              "properties": {
+                "code": { "type": "string" },
+                "message": { "type": "string" },
+                "subject_id": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
