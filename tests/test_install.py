@@ -25,7 +25,7 @@ from assetrizz_plugin.tools import TOOL_NAMES, handle_search_safe
 
 def test_pack_sizes_baked():
     sizes = load_pack_sizes()
-    assert sizes["total_count"] == 14641
+    assert sizes["total_count"] == 17337
     assert sizes["total_bytes"] > 1_000_000_000
     assert "pixel_32" in sizes["packs"]
     est = estimate_packs(["pixel_32"])
@@ -127,7 +127,7 @@ def test_remove_requires_confirmation_and_skips_checkout(plugin_env, tmp_path, m
 def test_pane_library_routes_and_no_model_tool(plugin_env, monkeypatch, tmp_path):
     status = library_view()
     assert status["ok"] is True
-    assert status["total_count"] == 14641
+    assert status["total_count"] == 17337
     assert "pixel_32" in {row["name"] for row in status["packs"]}
     # Removal without confirm is refused.
     refused = library_remove({"confirm": False})

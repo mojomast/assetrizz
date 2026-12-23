@@ -1,6 +1,6 @@
 {
-  "total_count": 14641,
-  "total_bytes": 1635530313,
+  "total_count": 17337,
+  "total_bytes": 2374298003,
   "packs": {
     "art_deco_poster": {
       "count": 411,
@@ -23,8 +23,8 @@
       "bytes": 96332080
     },
     "cozy_cartoon": {
-      "count": 854,
-      "bytes": 117595579
+      "count": 3550,
+      "bytes": 856363269
     },
     "cyberpunk_neon": {
       "count": 372,
