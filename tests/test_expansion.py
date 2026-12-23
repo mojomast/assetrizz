@@ -23,14 +23,14 @@ from expansion.subjects import all_subjects
 
 def test_baseline_counts_match_live_library():
     counts = baseline_counts()
-    assert counts["manifest_assets"] == 14641
-    assert counts["unique_slugs"] == 14641
+    assert counts["manifest_assets"] == 17337
+    assert counts["unique_slugs"] == 17337
     assert counts["style_packs"] == 23
     assert counts["categories"] == 18
-    assert counts["scene_backgrounds"] == 230
-    assert counts["parallax_layers"] == 295
-    assert counts["props"] == 550
-    assert counts["furniture"] == 669
+    assert counts["scene_backgrounds"] == 629
+    assert counts["parallax_layers"] == 359
+    assert counts["props"] == 1838
+    assert counts["furniture"] == 818
     assert counts["characters"] == 1932
     assert counts["accessories"] == 580
     assert counts["accessories_left_hand"] == 76

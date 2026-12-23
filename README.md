@@ -4,14 +4,14 @@
 
 # assetrizz
 
-**assetrizz** is an original 2D asset library built for both humans and agents. It holds **14,641 static game assets** (sprites, tiles, icons, props, UI, VFX and more) in **23 consistent style packs** and **18 categories**, plus a **riggable character system** of **1,932 QA-passing animated characters**, **580 accessories** and **359 clothing packs**. The repo also ships the generation pipeline that built all of it, a searchable SQLite catalog, and a Hermes plugin for searching and composing scenes.
+**assetrizz** is an original 2D asset library built for both humans and agents. It holds **17,337 static game assets** (sprites, tiles, icons, props, UI, VFX and more) in **23 consistent style packs** and **18 categories**, plus a **riggable character system** of **1,932 QA-passing animated characters**, **580 accessories** and **359 clothing packs**. The repo also ships the generation pipeline that built all of it, a searchable SQLite catalog, and a Hermes plugin for searching and composing scenes.
 
 <p align="center">
   <a href="https://mojomast.github.io/assetrizz/"><b>▶ Open the live Character Studio on GitHub Pages</b></a>
 </p>
 
 [![Live Character Studio](https://img.shields.io/badge/Live%20Character%20Studio-1%2C932%20riggable%20characters-f5b301)](https://mojomast.github.io/assetrizz/)
-[![2D assets](https://img.shields.io/badge/2D%20assets-14%2C641-brightgreen)](#2d-asset-library)
+[![2D assets](https://img.shields.io/badge/2D%20assets-17%2C337-brightgreen)](#2d-asset-library)
 [![styles](https://img.shields.io/badge/style%20packs-23-blue)](#style-packs)
 [![categories](https://img.shields.io/badge/categories-18-blueviolet)](#categories)
 [![accessories](https://img.shields.io/badge/accessories-580-orange)](#cast-and-wardrobe)
@@ -31,6 +31,7 @@ Every image is original, generated for Kyle Durepos, and tagged for search. No r
   - [Rig format](#rig-format)
   - [Full-resolution PNG packs](#full-resolution-png-packs)
 - [2D asset library](#2d-asset-library)
+  - [TV expansion packs](#tv-expansion-packs)
   - [Categories](#categories)
   - [Style packs](#style-packs)
   - [Search the catalog](#search-the-catalog)
@@ -45,12 +46,12 @@ Every image is original, generated for Kyle Durepos, and tagged for search. No r
 
 | Collection | What's in it | Count | Where it lives |
 |---|---|---:|---|
-| **2D asset library** | Static transparent PNG sprites, tiles, icons, props, UI, VFX, backgrounds and more, in 23 style packs and 18 categories | **14,641** | `assets/<style_pack>/...`, catalogued in `db/assets.db.xz` and `assets/manifest.jsonl` |
+| **2D asset library** | Static transparent PNG sprites, tiles, icons, props, UI, VFX, backgrounds and more, in 23 style packs and 18 categories, including the 2,696 ingested TV expansion assets | **17,337** | `assets/<style_pack>/...`, catalogued in `db/assets.db.xz` and `assets/manifest.jsonl` |
 | **Riggable characters** | Animated, mix-and-match puppet characters that passed the automated QA gate (1,566 humans, 96 robots, 84 monsters, 92 aliens, 93 fantasy and beastfolk, plus 1 kitbash example) | **1,932** | `gallery/assets/characters/` (WebP), PNG sources on the [release](https://github.com/mojomast/assetrizz/releases/tag/v1.0.0-png-packs) |
 | **Accessories** | Socket-aligned hats, eyewear, neckwear, back items and hand props | **580** | `gallery/assets/accessories/` |
 | **Clothing packs** | Pose-locked tops, bottoms, full outfits and shoes for 8 body types | **359** | `gallery/assets/clothing/` |
 
-Together that is **17,512 catalogued items**: 14,641 static 2D assets plus 2,871 riggable items (1,932 characters + 580 accessories + 359 clothing packs).
+Together that is **20,208 catalogued items**: 17,337 static 2D assets plus 2,871 riggable items (1,932 characters + 580 accessories + 359 clothing packs).
 
 **Highlights**
 
@@ -70,7 +71,7 @@ assetrizz/
 ├── LICENSE
 ├── docs/                       # banner, showcase images, example scene, plugin submission draft
 ├── assets/
-│   ├── manifest.jsonl          # one JSON object per accepted static asset (14,641)
+│   ├── manifest.jsonl          # one JSON object per accepted static asset (17,337)
 │   ├── stats.json              # counts by style and category
 │   ├── contact_sheets/         # milestone-1000, 2000, 3000, 14000
 │   ├── <style>/<category>/<subcategory>/<name>.png
@@ -234,11 +235,45 @@ python3 scripts/download_packs.py --force             # download again even if a
 
 ## 2D asset library
 
-**14,641 accepted PNGs** across 23 style packs and the 18 categories below, laid out as `assets/<style_pack>/<category>/<subcategory>/<name>.png`, for example `assets/pixel_32/icons/weapon/iron_sword_plain.png`. Paths in the database and manifest are repo-relative (`assets/...`). Thumbnail paths (`thumbs/...`) refer to the original pipeline tree and are not shipped in this repository. Milestone contact sheets are in [`assets/contact_sheets/`](assets/contact_sheets/).
+**17,337 accepted PNGs** across 23 style packs and the 18 categories below, laid out as `assets/<style_pack>/<category>/<subcategory>/<name>.png`, for example `assets/pixel_32/icons/weapon/iron_sword_plain.png`. Paths in the database and manifest are repo-relative (`assets/...`). Thumbnail paths (`thumbs/...`) refer to the original pipeline tree and are not shipped in this repository. Milestone contact sheets are in [`assets/contact_sheets/`](assets/contact_sheets/).
 
 <p align="center">
   <img src="assets/contact_sheets/milestone-14000.jpg" alt="Contact sheet of the assetrizz library at the 14,000-asset milestone" width="720">
 </p>
+
+### TV expansion packs
+
+Two `cozy_cartoon` generation runs made for television and animation production (RizzTV) were ingested into the static library: the **TV Expansion Pack** (698 generated assets) and the **Mega Expansion Pack** (2,000 generated assets). **2,696 of the 2,698** generated PNGs were ingested. Two props were left out because chroma-key removal failed and left solid magenta key colour in the image: `smartphone` (screen painted magenta) and `scissors_school` (magenta inside both finger loops). No existing asset was removed or renamed.
+
+| Pack | Generated | Ingested | What it adds |
+|---|---:|---:|---|
+| TV Expansion Pack | 698 | 697 | 147 empty 16:9 scene plates (homes, diners, cafés, restaurants, TV studios, workplaces, streets, vehicle interiors) and 550 props, furniture and effects (kitchen, food and drink, handheld items, electronics, TV production gear, set dressing) |
+| Mega Expansion Pack | 2,000 | 1,999 | 236 scene plates, 64 parallax layers, 16 sky plates, 780 props, 129 modular architecture and foreground pieces, 206 animals, 114 foliage and terrain pieces, 112 vehicles, 91 furniture pieces, 127 broadcast/comic graphics, 79 signs and decals, 45 full-frame lighting, weather and grade overlays |
+| **Total** | **2,698** | **2,696** | All in `cozy_cartoon`, tagged `tv-expansion` plus the pack id (`tv-expansion-698` or `tv-expansion-2000`) |
+
+Where the ingested assets landed:
+
+| Category | TV expansion assets |
+|---|---:|
+| `props` | 1,288 |
+| `backgrounds` (399 scene plates, 64 parallax layers) | 463 |
+| `creatures` | 206 |
+| `furniture` | 149 |
+| `buildings` | 129 |
+| `ui` | 127 |
+| `vehicles` | 112 |
+| `foliage` | 95 |
+| `vfx` | 79 |
+| `decals` | 29 |
+| `terrain` | 19 |
+| **Total** | **2,696** |
+
+Scene plates are `backgrounds/scene`, so background resolvers that look for that subcategory find the new diners, garages, hallways, studios and streets, for example `cozy_cartoon/backgrounds/scene/roadside_diner`, `cozy_cartoon/backgrounds/scene/garage_workshop` and `cozy_cartoon/backgrounds/scene/apartment_hallway`. Props such as `drip_coffee_maker`, `espresso_machine`, `coffee_mug`, `dinner_plate` and `apple_pie` are under `cozy_cartoon/props/object/`.
+
+- [`expansion/tv-expansion-ingest.json`](expansion/tv-expansion-ingest.json) records provenance for every ingested asset (source file, worker, sheet, pack), measured placement hints (alpha bounding box, ground contact, pivot, transparency), generation review notes, and the two exclusions.
+- [`pipeline/ingest_tv_expansion.py`](pipeline/ingest_tv_expansion.py) is the idempotent ingest script. It skips slugs that are already present.
+- The expansion infrastructure merged from PR #2 (backlog, ledger, sidecar schemas, RizzTV contract) is documented in [`docs/tv-expansion-audit.md`](docs/tv-expansion-audit.md) and [`docs/rizztv-expansion-contract.md`](docs/rizztv-expansion-contract.md). The backlog and ledger there describe the library *before* this ingest (14,641 static assets).
+- Some ingested assets carry minor known defects recorded in their QA notes, such as small magenta residue in mesh gaps or under furniture, and a few semantic misses (for example `talk_show_desk` rendered as a sofa). They are kept and flagged rather than silently dropped.
 
 ### Categories
 
@@ -246,23 +281,23 @@ python3 scripts/download_packs.py --force             # download again even if a
 |---|---|---:|
 | `icons` | Weapons, armor, potions, food, tools, valuables, misc | 3,548 |
 | `tiles` | Floor and wall tiles, often tileable | 1,004 |
-| `props` | World objects | 550 |
+| `props` | World objects | 1,838 |
 | `characters` | Characters, including 2×2 turnarounds | 1,097 |
 | `enemies` | Hostile creatures | 931 |
-| `ui` | Interface widgets and frames | 673 |
-| `vfx` | Effects, including 4-frame sheets | 1,022 |
-| `backgrounds` | 16:9 plates and parallax layers | 525 |
-| `vehicles` | Mounts and craft | 241 |
-| `buildings` | Exteriors | 131 |
-| `furniture` | Interior furnishings | 669 |
-| `foliage` | Plants and trees | 672 |
-| `creatures` | Non-hostile animals | 636 |
+| `ui` | Interface widgets and frames | 800 |
+| `vfx` | Effects, including 4-frame sheets | 1,101 |
+| `backgrounds` | 16:9 plates and parallax layers | 988 |
+| `vehicles` | Mounts and craft | 353 |
+| `buildings` | Exteriors | 260 |
+| `furniture` | Interior furnishings | 818 |
+| `foliage` | Plants and trees | 767 |
+| `creatures` | Non-hostile animals | 842 |
 | `portraits` | Original busts; no real people | 444 |
 | `weapons` | Full-size sprites, not icons | 247 |
-| `decals` | Blood-free stains and prints | 979 |
+| `decals` | Blood-free stains and prints | 1,008 |
 | `markers` | Map and world-map pins | 1,142 |
-| `terrain` | Rocks, cliffs, bridges | 130 |
-| **Total** |  | **14,641** |
+| `terrain` | Rocks, cliffs, bridges | 149 |
+| **Total** |  | **17,337** |
 
 ### Style packs
 
@@ -276,7 +311,7 @@ Counts are from [`assets/stats.json`](assets/stats.json). The sample images are 
 | `flat_vector_ui` | Flat vector UI | Clean geometric UI | 937 | <img src="assets/flat_vector_ui/icons/weapon/iron_sword_plain.png" alt="iron sword plain" width="72">&nbsp;<img src="assets/flat_vector_ui/tiles/floor/stone_floor_base.png" alt="stone floor base" width="72">&nbsp;<img src="assets/flat_vector_ui/props/object/crystal_formation_plain.png" alt="crystal formation plain" width="72"> |
 | `lowpoly_render` | Low-poly render look | Faceted studio-style low-poly render | 868 | <img src="assets/lowpoly_render/icons/weapon/iron_sword_plain.png" alt="iron sword plain" width="72">&nbsp;<img src="assets/lowpoly_render/tiles/floor/stone_floor_base.png" alt="stone floor base" width="72">&nbsp;<img src="assets/lowpoly_render/props/object/crystal_formation_plain.png" alt="crystal formation plain" width="72"> |
 | `dark_scifi` | Dark sci-fi | Gunmetal with restrained neon | 883 | <img src="assets/dark_scifi/icons/weapon/iron_sword_plain.png" alt="iron sword plain" width="72">&nbsp;<img src="assets/dark_scifi/tiles/floor/stone_floor_base.png" alt="stone floor base" width="72">&nbsp;<img src="assets/dark_scifi/props/object/clay_vase_plain.png" alt="clay vase plain" width="72"> |
-| `cozy_cartoon` | Cozy cartoon | Warm, rounded cottagecore cartoon | 854 | <img src="assets/cozy_cartoon/icons/weapon/iron_sword_plain.png" alt="iron sword plain" width="72">&nbsp;<img src="assets/cozy_cartoon/tiles/floor/stone_floor_base.png" alt="stone floor base" width="72">&nbsp;<img src="assets/cozy_cartoon/props/object/cauldron_plain.png" alt="cauldron plain" width="72"> |
+| `cozy_cartoon` | Cozy cartoon | Warm, rounded cottagecore cartoon, including the TV expansion sets, props and overlays | 3,550 | <img src="assets/cozy_cartoon/icons/weapon/iron_sword_plain.png" alt="iron sword plain" width="72">&nbsp;<img src="assets/cozy_cartoon/tiles/floor/stone_floor_base.png" alt="stone floor base" width="72">&nbsp;<img src="assets/cozy_cartoon/props/object/cauldron_plain.png" alt="cauldron plain" width="72"> |
 | `ink_watercolor` | Ink watercolor | Sumi-e ink wash with mineral watercolor blooms | 613 | <img src="assets/ink_watercolor/icons/weapon/glass_rapier_plain.png" alt="glass rapier plain" width="72">&nbsp;<img src="assets/ink_watercolor/props/object/wind_chime_stand_plain.png" alt="wind chime stand plain" width="72">&nbsp;<img src="assets/ink_watercolor/furniture/small/coat_rack_plain.png" alt="coat rack plain" width="72"> |
 | `paper_cutout` | Paper cutout | Layered construction-paper craft | 500 | <img src="assets/paper_cutout/icons/weapon/glass_rapier_plain.png" alt="glass rapier plain" width="72">&nbsp;<img src="assets/paper_cutout/props/object/wind_chime_stand_plain.png" alt="wind chime stand plain" width="72">&nbsp;<img src="assets/paper_cutout/characters/humanoid/ink_scribe_side.png" alt="ink scribe side" width="72"> |
 | `claymation` | Claymation | Soft matte plasticine, stop-motion clay | 647 | <img src="assets/claymation/icons/weapon/thorn_whip_plain.png" alt="thorn whip plain" width="72">&nbsp;<img src="assets/claymation/props/object/wind_chime_stand_plain.png" alt="wind chime stand plain" width="72">&nbsp;<img src="assets/claymation/furniture/small/oil_lamp_stand_plain.png" alt="oil lamp stand plain" width="72"> |
@@ -293,7 +328,7 @@ Counts are from [`assets/stats.json`](assets/stats.json). The sample images are 
 | `cyberpunk_neon` | Cyberpunk neon | Dark metal with cyan, lime and amber neon, no brands | 372 | <img src="assets/cyberpunk_neon/icons/weapon/glass_rapier_plain.png" alt="glass rapier plain" width="72">&nbsp;<img src="assets/cyberpunk_neon/props/object/birdcage_plain.png" alt="birdcage plain" width="72">&nbsp;<img src="assets/cyberpunk_neon/furniture/small/coat_rack_plain.png" alt="coat rack plain" width="72"> |
 | `storybook_gouache` | Storybook gouache | Opaque gouache picture-book painting | 489 | <img src="assets/storybook_gouache/icons/tool/tuning_fork_plain.png" alt="tuning fork plain" width="72">&nbsp;<img src="assets/storybook_gouache/props/object/wind_chime_stand_plain.png" alt="wind chime stand plain" width="72">&nbsp;<img src="assets/storybook_gouache/furniture/small/coat_rack_plain.png" alt="coat rack plain" width="72"> |
 | `monochrome_1bit` | Monochrome 1-bit | Strict two-color 1-bit pixel art | 487 | <img src="assets/monochrome_1bit/icons/weapon/hooked_kris_plain.png" alt="hooked kris plain" width="72">&nbsp;<img src="assets/monochrome_1bit/buildings/work/timber_granary_exterior.png" alt="timber granary exterior" width="72">&nbsp;<img src="assets/monochrome_1bit/props/object/water_trough_plain.png" alt="water trough plain" width="72"> |
-|  |  |  | **14,641** |  |
+|  |  |  | **17,337** |  |
 
 ### Search the catalog
 
@@ -305,7 +340,7 @@ Browse the folders, or search the catalog with SQL or `jq`.
 bash db/restore.sh
 ```
 
-That decompresses `db/assets.db.xz` (the 14,641 static assets in 23 style packs) to `db/assets.db` and leaves the `.xz` in place. The uncompressed file is git-ignored. If `db/assets.db` already exists, the script stops without overwriting it.
+That decompresses `db/assets.db.xz` (the 17,337 static assets in 23 style packs) to `db/assets.db` and leaves the `.xz` in place. The uncompressed file is git-ignored. If `db/assets.db` already exists, the script stops without overwriting it.
 
 **Search with SQL and FTS5:**
 
