@@ -1,5 +1,5 @@
 name: assetrizz
-version: "0.1.0"
+version: "0.2.0"
 description: >-
   Skill id assetrizz:assetrizz-composer. Search the assetrizz 2D game-asset
   catalog (FTS over slugs, tags, descriptions, styles, and categories) and
@@ -35,10 +35,10 @@ tags:
   - skills
 manifest_version: 2
 api_version: 1
-requires_hermes: ">=0.23.0"
+requires_hermes: ">=1.1.0"
 provides_tools:
-  - assetrizz_search
   - assetrizz_scene
+  - assetrizz_search
 provides_hooks: []
 requires_env: []
 # Kept in step with pyproject.toml beside this file. That file is what
